@@ -97,16 +97,16 @@ header.site{background:rgba(4,23,15,.92);border-bottom:1px solid var(--line)}
 .dots button{width:12px;height:12px;border-radius:999px;border:none;background:rgba(255,255,255,.45);cursor:pointer;padding:0}
 .dots button[aria-current="true"]{background:var(--gold);width:30px}
 
-/* ===== ad slots ===== */
+/* ===== ad slots (Adsterra) ===== */
 .ad-wrap{padding:22px 0 4px}
 .ad-slot{border:1.5px dashed rgba(238,189,90,.4);border-radius:var(--radius);background:rgba(7,48,31,.45);
-  text-align:center;color:var(--muted);padding:14px 16px;position:relative}
-.ad-slot .ad-label{position:absolute;top:8px;right:12px;font-size:.7rem;letter-spacing:.08em;color:#8fa58f;font-weight:700}
-.ad-slot strong{display:block;color:var(--ink);font-size:1.02rem}
-.ad-slot span{font-size:.88rem}
-.ad-leaderboard{min-height:96px;display:grid;place-content:center}
-.ad-rect{min-height:250px;display:grid;place-content:center;height:100%}
-.ad-infeed{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+  text-align:center;color:var(--muted);padding:10px 12px 14px}
+.ad-slot .ad-label{display:block;font-size:.7rem;letter-spacing:.08em;color:#8fa58f;font-weight:700;margin-bottom:8px}
+.ad-frame{display:flex;justify-content:center;overflow:hidden;max-width:100%;line-height:0}
+.ad-frame>*{flex:none}
+.ad-frame iframe{border:0}
+.ad-leaderboard{min-height:90px}
+.ad-rect-slot{max-width:348px;margin:28px auto 0}
 
 /* ===== sections ===== */
 section{padding:52px 0}
@@ -213,7 +213,7 @@ section{padding:52px 0}
 .price small{font-family:"Hind Siliguri",sans-serif;font-size:.8rem;color:var(--muted);font-weight:500}
 
 /* order + income */
-.split{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;align-items:stretch}
+.split{display:grid;grid-template-columns:1fr;gap:24px;align-items:stretch}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .step{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--gold);
   border-radius:0 0 var(--radius) var(--radius);padding:22px;box-shadow:var(--shadow)}
@@ -389,8 +389,18 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 <div class="wrap ad-wrap">
   <div class="ad-slot ad-leaderboard">
     <span class="ad-label">বিজ্ঞাপন</span>
-    <strong>এখানে ব্যানার অ্যাড বসবে</strong>
-    <span>লিডারবোর্ড অ্যাড · 728×90 · Monetag / Adsterra</span>
+    <div class="ad-frame">
+<script>
+  atOptions = {
+    'key' : '4021251b561df62055be865a24303496',
+    'format' : 'iframe',
+    'height' : 90,
+    'width' : 728,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/4021251b561df62055be865a24303496"></script>
+    </div>
   </div>
 </div>
 
@@ -434,10 +444,20 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
     </div>
     <div class="filters" id="wallFilters" role="group" aria-label="ওয়ালপেপারের ক্যাটাগরি"></div>
     <div class="wall-grid" id="wallGrid"></div>
-    <div class="ad-slot ad-leaderboard" style="margin-top:28px">
+    <div class="ad-slot ad-rect-slot">
       <span class="ad-label">বিজ্ঞাপন</span>
-      <strong>এখানে অ্যাড বসবে</strong>
-      <span>ওয়ালপেপারের নিচে ব্যানার অ্যাড · ভিজিটর দেখলেই আয়</span>
+      <div class="ad-frame">
+<script>
+  atOptions = {
+    'key' : '96ff5eb0abb868482bb157c523e9e59f',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/96ff5eb0abb868482bb157c523e9e59f"></script>
+      </div>
     </div>
   </div>
 </section>
@@ -586,11 +606,6 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
           <h3>কাজ পেয়ে যান</h3>
           <p>তৈরি ফাইল পাঠিয়ে দেওয়া হবে। পছন্দ না হলে ২ বার ফ্রি সংশোধন।</p>
         </div>
-      </div>
-      <div class="ad-slot ad-rect">
-        <span class="ad-label">বিজ্ঞাপন</span>
-        <strong>এখানে অ্যাড বসবে</strong>
-        <span>রেক্ট্যাঙ্গল অ্যাড · 300×250</span>
       </div>
     </div>
   </div>
@@ -864,12 +879,6 @@ function renderWalls(){
       if(e.key === "Enter" || e.key === " "){ e.preventDefault(); open(); }
     });
     wallGrid.appendChild(card);
-    if(i === 3 && list.length > 6){
-      var ad = document.createElement("div");
-      ad.className = "ad-slot ad-infeed";
-      ad.innerHTML = '<span class="ad-label">বিজ্ঞাপন</span><strong>এখানে অ্যাড বসবে</strong><span>ইন-ফিড অ্যাড · ওয়ালপেপারের মাঝখানে</span>';
-      wallGrid.appendChild(ad);
-    }
   });
 }
 function setWallCat(id){
@@ -1046,5 +1055,6 @@ window.addEventListener("scroll", function(){
 }, {passive:true});
 toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 </script>
+<script data-cfasync="false" src="https://bauval.org/14/94fe6377ed601f37464a296b185d6411"></script>
 </body>
 </html>
