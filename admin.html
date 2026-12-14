@@ -80,8 +80,10 @@ a{color:var(--gold2)}
       <input id="pYt" placeholder="https://youtube.com/shorts/...">
       <label>Facebook Reel লিংক (থাকলে)</label>
       <input id="pFb" placeholder="https://www.facebook.com/reel/...">
-      <label>গাইড — প্রতি লাইনে একটা ধাপ</label>
+      <label>গাইড — প্রতি লাইনে একটা ধাপ (মাঝখানে ছবি দিতে নিচের বাটন)</label>
       <textarea id="pGuide" placeholder="প্রথমে Settings খুলুন&#10;তারপর ..."></textarea>
+      <input id="pImgFile" type="file" accept="image/*" class="hide">
+      <button class="btn ghost" id="pImgBtn" type="button">🖼️ গাইডের মাঝখানে ছবি যোগ করুন</button>
       <label>নোট / সতর্কতা (থাকলে)</label>
       <input id="pNote">
       <button class="btn" id="pSave" type="button">পোস্ট সাবমিট করুন</button>
@@ -98,13 +100,19 @@ a{color:var(--gold2)}
       <input id="wTitle" placeholder="যেমন: সন্ধ্যার মসজিদ">
       <label>ছোট বিবরণ</label>
       <input id="wSub" placeholder="যেমন: সূরা আল-বাকারা, আয়াত ১৫৩">
+      <label>ওয়ালপেপার নিয়ে লেখা (ক্লিক করলে এই লেখা দেখাবে; মাঝখানে ছবিও দেওয়া যাবে)</label>
+      <textarea id="wPost" placeholder="এই ওয়ালপেপার সম্পর্কে লিখুন..."></textarea>
+      <input id="wImgFile" type="file" accept="image/*" class="hide">
+      <button class="btn ghost" id="wImgBtn" type="button">🖼️ লেখার মাঝখানে ছবি যোগ করুন</button>
       <label>ক্যাটাগরি</label>
       <select id="wCat">
         <option value="islamic">ইসলামিক</option><option value="caption">ক্যাপশন</option>
         <option value="forest">ফরেস্ট</option><option value="mountain">পাহাড়</option>
         <option value="sea">সাগর</option><option value="waterfall">ঝরনা</option>
         <option value="typography">টাইপোগ্রাফি</option><option value="ramadan">রমজান</option>
+        <option value="custom">✍️ নিজে ক্যাটাগরি লিখবো</option>
       </select>
+      <input id="wCatCustom" class="hide" placeholder="নিজের ক্যাটাগরির নাম লিখুন, যেমন: ঈদ স্পেশাল">
       <button class="btn" id="wSave" type="button">ওয়ালপেপার সাবমিট করুন</button>
       <h3>আপনার আপলোড করা ওয়ালপেপার</h3>
       <div id="wallList">লোড হচ্ছে…</div>
@@ -312,17 +320,43 @@ function submitImage(kind){
   var btn=$(kind+"Save"); btn.disabled=true; msg("আপলোড হচ্ছে…",true);
   uploadImage(file).then(function(src){
     return loadJson(path).then(function(items){
-      items.unshift({src:src,cats:[$(kind+"Cat").value],title:title,sub:$(kind+"Sub").value.trim()});
+      var item={src:src,cats:[$(kind+"Cat").value],title:title,sub:$(kind+"Sub").value.trim()};
+      if(kind==="w"){
+        item.post=$("wPost").value.trim();
+        if($(kind+"Cat").value==="custom"){
+          var label=$("wCatCustom").value.trim()||"নতুন";
+          item.cats=["custom-"+Date.now()]; item.catLabel=label;
+        }
+      }
+      items.unshift(item);
       return saveJson(path,items,"Admin: add "+(kind==="w"?"wallpaper":"design"));
     });
   }).then(function(){
     msg("সাবমিট হয়ে গেছে ✅ ১–২ মিনিটে সাইটে দেখাবে।",true);
     $(kind+"File").value=""; $(kind+"Title").value=""; $(kind+"Sub").value="";
+    if(kind==="w"){ $("wPost").value=""; $("wCatCustom").value=""; }
     loadList(path, kind==="w"?"wallList":"designList");
   }).catch(function(e){ msg("আপলোড হয়নি: "+e.message,false); })
   .finally(function(){ btn.disabled=false; });
 }
 $("wSave").addEventListener("click",function(){submitImage("w");});
+function insertImage(fileInputId, textareaId){
+  var f=$(fileInputId).files[0]; if(!f) return;
+  msg("ছবি আপলোড হচ্ছে…",true);
+  uploadImage(f).then(function(src){
+    var ta=$(textareaId);
+    ta.value += (ta.value && !ta.value.endsWith("\n") ? "\n" : "") + "[img:"+src+"]\n";
+    msg("ছবি যোগ হয়ে গেছে ✅",true);
+  }).catch(function(e){ msg("ছবি আপলোড হয়নি: "+e.message,false); });
+  $(fileInputId).value="";
+}
+$("pImgBtn").addEventListener("click",function(){$("pImgFile").click();});
+$("pImgFile").addEventListener("change",function(){insertImage("pImgFile","pGuide");});
+$("wImgBtn").addEventListener("click",function(){$("wImgFile").click();});
+$("wImgFile").addEventListener("change",function(){insertImage("wImgFile","wPost");});
+$("wCat").addEventListener("change",function(){
+  $("wCatCustom").classList.toggle("hide", this.value!=="custom");
+});
 $("dSave").addEventListener("click",function(){submitImage("d");});
 
 showPanel();

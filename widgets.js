@@ -251,3 +251,51 @@ addViewBadges();
     window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
   });
 })();
+
+/* wallpaper post: click opens post with text, ad, download/save/donate */
+(function(){
+  var dlg=document.getElementById("wallDialog"); if(!dlg) return;
+  var current=null, adLoaded=false;
+  function saved(){ try{return JSON.parse(localStorage.getItem("mt-saved")||"[]");}catch(e){return [];} }
+  window.openWallPost=function(w){
+    current=w;
+    document.getElementById("wallDlgImg").src=w.src;
+    document.getElementById("wallDlgImg").alt=w.title;
+    document.getElementById("wallDlgTitle").textContent=w.title;
+    document.getElementById("wallDlgSub").textContent=w.sub||"";
+    var post=document.getElementById("wallDlgPost");
+    var text=w.post||("এই ওয়ালপেপারটি ফ্রিতে ডাউনলোড করে মোবাইলের হোম স্ক্রিন বা লক স্ক্রিনে লাগাতে পারবেন।\n\n"+(w.sub||"")+"\n\nপ্রতিদিন নতুন ওয়ালপেপার পেতে Muse Tech-এর সাথে থাকুন।");
+    post.innerHTML="";
+    text.split("\n").forEach(function(line){
+      var m=line.trim().match(/^\[img:(.+)\]$/);
+      if(m){ var im=document.createElement("img"); im.src=m[1]; im.alt=""; im.loading="lazy"; post.appendChild(im); }
+      else if(line.trim()){ var p=document.createElement("p"); p.textContent=line; post.appendChild(p); }
+    });
+    var dl=document.getElementById("wallDlgDl"); dl.href=w.src;
+    dl.setAttribute("download", w.title+".jpg");
+    var sv=document.getElementById("wallDlgSave");
+    sv.textContent=saved().some(function(x){return x.src===w.src;})?"🔖 সেভ করা আছে":"🔖 সেভ করুন";
+    if(!adLoaded){
+      adLoaded=true;
+      window.atOptions={key:"fcde6284a4c9963ae583a477a60f0890",format:"iframe",height:250,width:300,params:{}};
+      var sc=document.createElement("script"); sc.setAttribute("data-cfasync","false");
+      sc.src="https://bauval.org/22/fcde6284a4c9963ae583a477a60f0890";
+      document.getElementById("wallDlgAd").appendChild(sc);
+    }
+    if(dlg.showModal && !dlg.open) dlg.showModal();
+    dlg.scrollTop=0;
+  };
+  document.getElementById("wallDlgClose").addEventListener("click",function(){ if(dlg.open) dlg.close(); });
+  dlg.addEventListener("click",function(e){ if(e.target===dlg) dlg.close(); });
+  document.getElementById("wallDlgSave").addEventListener("click",function(){
+    if(!current) return;
+    var list=saved(), i=list.findIndex(function(x){return x.src===current.src;});
+    if(i>-1){ list.splice(i,1); this.textContent="🔖 সেভ করুন"; }
+    else{ list.unshift({src:current.src,title:current.title}); this.textContent="🔖 সেভ করা আছে"; }
+    localStorage.setItem("mt-saved",JSON.stringify(list));
+  });
+  document.getElementById("wallDlgDonate").addEventListener("click",function(){
+    var text="আসসালামু আলাইকুম, Muse Tech ওয়েবসাইট থেকে আমি ডোনেট করতে চাই। কীভাবে পাঠাবো জানাবেন।";
+    window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
+  });
+})();

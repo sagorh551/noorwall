@@ -38,8 +38,12 @@ fetch("tech-posts.json?v=" + Date.now()).then(function(r){ return r.json(); }).t
     document.getElementById("techDlgVideo").innerHTML =
       '<iframe src="https://www.youtube-nocookie.com/embed/' + p.youtube + '?rel=0" title="' + p.title +
       '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';
-    var steps = p.guide.map(function(g, i){
-      return '<li><span class="step-num">' + bn(i + 1) + "</span><span>" + g + "</span></li>";
+    var stepNo = 0;
+    var steps = p.guide.map(function(g){
+      var m = String(g).trim().match(/^\[img:(.+)\]$/);
+      if(m) return '<li class="tech-img-step"><img src="' + m[1] + '" alt="" loading="lazy"></li>';
+      stepNo++;
+      return '<li><span class="step-num">' + bn(stepNo) + "</span><span>" + g + "</span></li>";
     }).join("");
     document.getElementById("techDlgGuide").innerHTML =
       "<h4>কীভাবে করবেন — ধাপে ধাপে</h4><ol class=\"tech-steps\">" + steps + "</ol>" +

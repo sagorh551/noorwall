@@ -117,3 +117,17 @@
 .order-form input,.order-form select,.order-form textarea{width:100%;padding:11px 13px;border-radius:12px;
   border:1px solid var(--line);background:#04170f;color:var(--ink);font:inherit}
 .order-form .btn{margin-top:16px}
+/* wallpaper post dialog */
+#wallDialog{width:min(640px,calc(100% - 24px));max-height:92vh;overflow:auto;border:1px solid var(--line-dark);
+  border-radius:20px;background:#062117;color:var(--ink);padding:18px}
+#wallDialog::backdrop{background:rgba(0,0,0,.72)}
+#wallDlgImg{width:100%;max-height:52vh;object-fit:contain;border-radius:14px;background:#000}
+#wallDialog h3{color:#fff;font-size:1.35rem;margin:14px 0 2px}
+#wallDlgSub{color:var(--gold2);font-weight:700;margin:0 0 10px}
+#wallDlgPost{color:var(--ink);white-space:pre-line}
+#wallDlgPost img{width:100%;border-radius:12px;margin:10px 0}
+.wall-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ghost-btn{background:transparent;color:var(--gold2);border:1px solid var(--line-dark);cursor:pointer;font:inherit;font-weight:700;padding:11px 20px;border-radius:999px}
+#wallDlgClose{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
+  background:rgba(4,23,15,.7);border:1px solid var(--line-dark);color:var(--gold2);cursor:pointer;z-index:2}
+.tech-steps li img{width:100%;border-radius:12px}

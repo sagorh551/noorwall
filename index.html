@@ -756,6 +756,23 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 
 <button id="toTop" aria-label="উপরে যান">↑</button>
 
+<dialog id="wallDialog" aria-label="ওয়ালপেপার পোস্ট">
+  <button type="button" id="wallDlgClose" aria-label="বন্ধ করুন">✕</button>
+  <img id="wallDlgImg" src="" alt="">
+  <h3 id="wallDlgTitle"></h3>
+  <p id="wallDlgSub"></p>
+  <div id="wallDlgPost"></div>
+  <div class="ad-slot" style="margin:16px 0">
+    <span class="ad-label">বিজ্ঞাপন</span>
+    <div class="ad-frame" id="wallDlgAd"></div>
+  </div>
+  <div class="wall-actions">
+    <a class="btn btn-gold" id="wallDlgDl" href="#" download>⬇ ডাউনলোড করুন</a>
+    <button type="button" class="btn ghost-btn" id="wallDlgSave">🔖 সেভ করুন</button>
+    <button type="button" class="btn ghost-btn" id="wallDlgDonate">💝 ডোনেট করুন</button>
+  </div>
+</dialog>
+
 <dialog id="techDialog" aria-label="টেক নিউজ পোস্ট">
   <button type="button" id="techDlgClose" aria-label="বন্ধ করুন">✕</button>
   <h3 id="techDlgTitle"></h3>
@@ -958,7 +975,7 @@ function renderWalls(){
       '</figure>' +
       '<div class="card-body"><div><h3>' + w.title + '</h3><p>' + w.sub + '</p></div>' +
       '<a class="dl" href="' + w.src + '" download>ডাউনলোড</a></div>';
-    var open = function(){ openLb(list, i); };
+    var open = function(){ if(window.openWallPost) openWallPost(w); else openLb(list, i); };
     var fig = card.querySelector("figure");
     fig.addEventListener("click", open);
     fig.addEventListener("keydown", function(e){
@@ -1047,7 +1064,18 @@ Promise.all([
   fetch("extra-wallpapers.json?v=" + Date.now()).then(function(r){return r.json();}).catch(function(){return [];}),
   fetch("extra-designs.json?v=" + Date.now()).then(function(r){return r.json();}).catch(function(){return [];})
 ]).then(function(res){
-  if(res[0] && res[0].length){ WALLS = res[0].concat(WALLS); renderWalls(); }
+  if(res[0] && res[0].length){
+    res[0].forEach(function(w){
+      if(w.catLabel && !WALL_CATS.some(function(c){return c.id===w.cats[0];})){
+        WALL_CATS.push({id:w.cats[0], label:w.catLabel, img:w.src, desc:w.catLabel+" ওয়ালপেপার"});
+        var b=document.createElement("button"); b.type="button"; b.textContent=w.catLabel;
+        b.dataset.filter=w.cats[0]; b.setAttribute("aria-pressed","false");
+        b.addEventListener("click",function(){ setWallCat(w.cats[0]); });
+        wallFilterEl.appendChild(b);
+      }
+    });
+    WALLS = res[0].concat(WALLS); renderWalls();
+  }
   if(res[1] && res[1].length){ POSTERS = res[1].concat(POSTERS); }
   buildAllGalleries();
 });
