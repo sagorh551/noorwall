@@ -338,6 +338,7 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
     </button>
     <div class="menu-links" id="menuLinks">
       <a href="#top" class="active">হোম</a>
+      <a href="#tech-news">টেক নিউজ</a>
       <a href="#wallpaper">ওয়ালপেপার</a>
       <a href="#category">ক্যাটাগরি</a>
       <a href="#thumbnail">থাম্বনেইল</a>
@@ -445,6 +446,19 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
         <div class="w-sub" style="margin-top:10px">প্রতিটা পোস্টে কত ভিউ হয়েছে, ছবির নিচে চোখের চিহ্নে দেখা যাবে।</div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="tech-news" aria-label="টেক নিউজ" style="padding:26px 0 0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <h2>টেক নিউজ</h2>
+        <p>প্রতিদিনের টেক ভিডিও আর ধাপে ধাপে বাংলা গাইড — পোস্টে ক্লিক করলেই ভিডিওসহ পুরো গাইড।</p>
+      </div>
+      <a class="head-link" href="https://www.youtube.com/@musetechbd" target="_blank" rel="noopener">YouTube চ্যানেল →</a>
+    </div>
+    <div class="tech-grid" id="techGrid"></div>
   </div>
 </section>
 
@@ -728,6 +742,14 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 </footer>
 
 <button id="toTop" aria-label="উপরে যান">↑</button>
+
+<dialog id="techDialog" aria-label="টেক নিউজ পোস্ট">
+  <button type="button" id="techDlgClose" aria-label="বন্ধ করুন">✕</button>
+  <h3 id="techDlgTitle"></h3>
+  <p id="techDlgDate"></p>
+  <div id="techDlgVideo"></div>
+  <div id="techDlgGuide"></div>
+</dialog>
 
 <dialog id="lightbox" aria-label="বড় ছবি">
   <img id="lbImg" src="images/img-12.jpg" alt="">
@@ -1106,6 +1128,7 @@ window.addEventListener("scroll", function(){
 }, {passive:true});
 toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 </script>
+<script src="tech-posts.js" defer></script>
 <script src="widgets.js" defer></script>
 <script data-cfasync="false" src="//bauval.org/c02dc7230e0d4c18c960fd7d1e6b90c5.js"></script>
 </body>
