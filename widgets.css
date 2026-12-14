@@ -106,3 +106,5 @@
 .tech-links a{color:var(--gold2);font-weight:700}
 #techDlgClose{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;
   background:rgba(4,23,15,.7);border:1px solid var(--line-dark);color:var(--gold2);cursor:pointer;font-size:1rem}
+.tech-embed{aspect-ratio:16/9;background:#000}
+.tech-embed iframe{width:100%;height:100%;border:0;display:block}

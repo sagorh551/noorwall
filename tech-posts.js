@@ -71,7 +71,11 @@ window.TECH_POSTS = [
       "<h3>" + p.title + "</h3><p>" + p.sub + "</p>" +
       '<button type="button" class="btn btn-gold tech-open">ভিডিও + গাইড পড়ুন</button></div>';
     var open = function(){ openPost(p); };
-    card.querySelector(".tech-thumb").addEventListener("click", open);
+    card.querySelector(".tech-thumb").addEventListener("click", function(){
+      var thumb = card.querySelector(".tech-thumb");
+      thumb.outerHTML = '<div class="tech-embed"><iframe src="https://www.youtube-nocookie.com/embed/' + p.youtube +
+        '?rel=0&autoplay=1" title="' + p.title + '" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+    });
     card.querySelector(".tech-open").addEventListener("click", open);
     grid.appendChild(card);
   });
