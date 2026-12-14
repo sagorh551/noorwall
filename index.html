@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="widgets.css">
 <style>
 :root{
   --navy:#03130c; --navy2:#07301f; --navy3:#0b3d28;
@@ -413,10 +414,45 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/a1982aa1ee861f740d0cf8af0bc4ccea"></script>
+<script data-cfasync="false" src="//bauval.org/a1982aa1ee861f740d0cf8af0bc4ccea/invoke.js"></script>
     </div>
   </div>
 </div>
+
+<section class="widgets" aria-label="আজকের তথ্য">
+  <div class="wrap">
+    <div class="widget-grid">
+      <div class="widget">
+        <h3><span class="w-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>বাংলা ঘড়ি</h3>
+        <div class="w-big" id="wClock">—</div>
+        <div class="w-sub" id="wDateLine">—</div>
+        <div class="w-row"><span>বাংলা তারিখ</span><b id="wBnDate">—</b></div>
+        <div class="w-row"><span>হিজরি তারিখ</span><b id="wHijri">—</b></div>
+      </div>
+      <div class="widget">
+        <h3><span class="w-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>ক্যালেন্ডার</h3>
+        <div id="wCalendar"></div>
+      </div>
+      <div class="widget">
+        <h3><span class="w-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.5 1.5A4 4 0 0 0 7 19Z"/></svg></span>আজকের আবহাওয়া</h3>
+        <div id="wWeather"><div class="w-sub">আবহাওয়া লোড হচ্ছে…</div></div>
+        <button type="button" class="w-btn" id="wGeoBtn">আমার এলাকার আবহাওয়া</button>
+      </div>
+      <div class="widget">
+        <h3><span class="w-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></span>নামাজের সময়</h3>
+        <div id="wPrayer"><div class="w-sub">সময় লোড হচ্ছে…</div></div>
+      </div>
+      <div class="widget">
+        <h3><span class="w-ico" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.4c1.7.7 2.7 2.2 3 4.6"/></svg></span>ভিজিটর</h3>
+        <div class="visitor-nums">
+          <div><div class="n" id="wVisitorsTotal">…</div><div class="l">মোট ভিজিটর</div></div>
+          <div><div class="n" id="wVisitorsToday">…</div><div class="l">আজকের ভিজিটর</div></div>
+        </div>
+        <div class="w-sub" style="margin-top:10px">প্রতিটা পোস্টে কত ভিউ হয়েছে, ছবির নিচে চোখের চিহ্নে দেখা যাবে।</div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section style="padding-bottom:8px">
   <div class="wrap">
@@ -470,7 +506,7 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
     'params' : {}
   };
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/fcde6284a4c9963ae583a477a60f0890"></script>
+<script data-cfasync="false" src="//bauval.org/fcde6284a4c9963ae583a477a60f0890/invoke.js"></script>
       </div>
     </div>
   </div>
@@ -1074,6 +1110,7 @@ window.addEventListener("scroll", function(){
 }, {passive:true});
 toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
 </script>
-<script data-cfasync="false" src="https://bauval.org/14/c02dc7230e0d4c18c960fd7d1e6b90c5"></script>
+<script src="widgets.js" defer></script>
+<script data-cfasync="false" src="//bauval.org/c02dc7230e0d4c18c960fd7d1e6b90c5.js"></script>
 </body>
 </html>
