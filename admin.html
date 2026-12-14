@@ -83,7 +83,7 @@ ol.steps li{margin:7px 0}
 /* bottom nav */
 nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(2,16,10,.95);
   backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-nav.bottom .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom .in{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 nav.bottom button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;
   font-size:.78rem;padding:9px 2px 11px;cursor:pointer}
 nav.bottom button .ico{display:block;font-size:1.35rem;line-height:1.25}
@@ -133,6 +133,7 @@ nav.bottom button.on{color:var(--gold2)}
         <button type="button" data-tab="wall"><span class="ico">🖼️</span><b>ওয়ালপেপার আপলোড</b><span>ছবি দিয়ে নতুন ওয়ালপেপার যোগ করুন</span></button>
         <button type="button" data-tab="design"><span class="ico">🎨</span><b>ডিজাইন সাবমিট</b><span>পোস্টার, ব্যানার, লোগো যোগ করুন</span></button>
         <button type="button" data-tab="code"><span class="ico">🧩</span><b>অ্যাড / উইজেট কোড</b><span>কোড বসান, কোথায় দেখাবে বেছে নিন</span></button>
+        <button type="button" data-tab="settings"><span class="ico">⚙️</span><b>সাইট সেটিংস</b><span>ঘোষণা, WhatsApp নম্বর, ডোনেট বাটন</span></button>
       </div>
     </section>
 
@@ -228,6 +229,23 @@ nav.bottom button.on{color:var(--gold2)}
       <div id="codeList">লোড হচ্ছে…</div>
     </section>
 
+    <section class="card hide" id="tab-settings">
+      <h2>⚙️ সাইট সেটিংস</h2>
+      <p class="hint">এখান থেকে সাইটের সাধারণ সেটিং বদলান। সেভ করলেই ১–২ মিনিটে লাইভ হবে।</p>
+      <label>উপরে ঘোষণা বার (যেমন: ঈদ অফার চলছে!)</label>
+      <input id="sAnnounce" placeholder="ঘোষণার লেখা">
+      <label style="display:flex;gap:10px;align-items:center">
+        <span class="switch"><input type="checkbox" id="sAnnounceOn"><i></i></span> ঘোষণা বার চালু রাখুন</label>
+      <label>WhatsApp নম্বর (অর্ডার/ডোনেট মেসেজ যাবে এখানে)</label>
+      <input id="sWhatsapp" placeholder="8801XXXXXXXXX">
+      <label style="display:flex;gap:10px;align-items:center">
+        <span class="switch"><input type="checkbox" id="sDonateOn" checked><i></i></span> ডোনেট বাটন দেখান</label>
+      <button class="btn big" id="sSave" type="button">✅ সেটিংস সেভ করুন</button>
+      <h3>ব্যাকআপ</h3>
+      <p class="hint">সব পোস্ট, ওয়ালপেপার, ডিজাইন আর কোডের তালিকা এক ফাইলে ডাউনলোড করে রাখুন।</p>
+      <button class="btn ghost" id="backupBtn" type="button">⬇ ব্যাকআপ ডাউনলোড করুন</button>
+    </section>
+
     <p class="note"><a href="#" id="logout">এই ব্রাউজার থেকে কোড মুছে ফেলুন</a></p>
   </div>
 </div>
@@ -239,6 +257,7 @@ nav.bottom button.on{color:var(--gold2)}
     <button type="button" data-tab="wall"><span class="ico">🖼️</span>ওয়ালপেপার</button>
     <button type="button" data-tab="design"><span class="ico">🎨</span>ডিজাইন</button>
     <button type="button" data-tab="code"><span class="ico">🧩</span>কোড</button>
+    <button type="button" data-tab="settings"><span class="ico">⚙️</span>সেটিংস</button>
   </div>
 </nav>
 <script>...</script>"></textarea>
@@ -324,6 +343,23 @@ nav.bottom button.on{color:var(--gold2)}
       <div id="designList">লোড হচ্ছে…</div>
     </section>
 
+    <section class="card hide" id="tab-settings">
+      <h2>⚙️ সাইট সেটিংস</h2>
+      <p class="hint">এখান থেকে সাইটের সাধারণ সেটিং বদলান। সেভ করলেই ১–২ মিনিটে লাইভ হবে।</p>
+      <label>উপরে ঘোষণা বার (যেমন: ঈদ অফার চলছে!)</label>
+      <input id="sAnnounce" placeholder="ঘোষণার লেখা">
+      <label style="display:flex;gap:10px;align-items:center">
+        <span class="switch"><input type="checkbox" id="sAnnounceOn"><i></i></span> ঘোষণা বার চালু রাখুন</label>
+      <label>WhatsApp নম্বর (অর্ডার/ডোনেট মেসেজ যাবে এখানে)</label>
+      <input id="sWhatsapp" placeholder="8801XXXXXXXXX">
+      <label style="display:flex;gap:10px;align-items:center">
+        <span class="switch"><input type="checkbox" id="sDonateOn" checked><i></i></span> ডোনেট বাটন দেখান</label>
+      <button class="btn big" id="sSave" type="button">✅ সেটিংস সেভ করুন</button>
+      <h3>ব্যাকআপ</h3>
+      <p class="hint">সব পোস্ট, ওয়ালপেপার, ডিজাইন আর কোডের তালিকা এক ফাইলে ডাউনলোড করে রাখুন।</p>
+      <button class="btn ghost" id="backupBtn" type="button">⬇ ব্যাকআপ ডাউনলোড করুন</button>
+    </section>
+
     <p class="note"><a href="#" id="logout">এই ব্রাউজার থেকে কোড মুছে ফেলুন</a> · <a href="index.html">ওয়েবসাইট দেখুন</a></p>
   </div>
 </div>
@@ -377,7 +413,7 @@ function ytId(url){
 function showPanel(){
   if(!token()) return;
   $("loginCard").classList.add("hide"); $("panel").classList.remove("hide");
-  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList"); loadCodes(); loadStats();
+  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList"); loadCodes(); loadStats(); loadSettings();
 }
 $("saveToken").addEventListener("click",function(){
   var t=$("token").value.trim(); if(!t){msg("কোডটা বসান",false);return;}
@@ -394,7 +430,7 @@ document.querySelectorAll("[data-tab]").forEach(function(b){
   b.addEventListener("click",function(){
     document.querySelectorAll("[data-tab]").forEach(function(x){x.classList.remove("on");});
     b.classList.add("on");
-    ["dash","tech","wall","design","code"].forEach(function(t){
+    ["dash","tech","wall","design","code","settings"].forEach(function(t){
       $("tab-"+t).classList.toggle("hide", t!==b.dataset.tab); });
   });
 });
@@ -614,6 +650,36 @@ function loadStats(){
   loadJson("extra-wallpapers.json").then(function(p){ $("stWalls").textContent=p.length; });
   loadJson("extra-designs.json").then(function(p){ $("stDesigns").textContent=p.length; });
 }
+
+/* site settings */
+function loadSettings(){
+  loadJson("settings.json").then(function(st){
+    if(!st || Array.isArray(st)) return;
+    $("sAnnounce").value=st.announcement||"";
+    $("sAnnounceOn").checked=!!st.announcementOn;
+    $("sWhatsapp").value=st.whatsapp||"";
+    $("sDonateOn").checked=st.donateOn!==false;
+  });
+}
+$("sSave").addEventListener("click",function(){
+  var st={announcement:$("sAnnounce").value.trim(),announcementOn:$("sAnnounceOn").checked,
+    whatsapp:$("sWhatsapp").value.trim().replace(/[^0-9]/g,""),donateOn:$("sDonateOn").checked};
+  $("sSave").disabled=true;
+  saveJson("settings.json",st,"Admin: update settings")
+    .then(function(){ msg("সেটিংস সেভ হয়ে গেছে ✅",true); })
+    .catch(function(e){ msg("সেভ হয়নি: "+e.message,false); })
+    .finally(function(){ $("sSave").disabled=false; });
+});
+$("backupBtn").addEventListener("click",function(){
+  Promise.all(["tech-posts.json","extra-wallpapers.json","extra-designs.json","custom-widgets.json","settings.json"]
+    .map(function(p){ return loadJson(p); })).then(function(all){
+    var data={date:new Date().toISOString(),techPosts:all[0],wallpapers:all[1],designs:all[2],codes:all[3],settings:all[4]};
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    a.download="musetech-backup.json"; a.click();
+    msg("ব্যাকআপ ডাউনলোড হয়ে গেছে ✅",true);
+  });
+});
 
 showPanel();
 </script>

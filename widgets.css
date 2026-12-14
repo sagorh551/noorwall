@@ -133,3 +133,6 @@
 .tech-steps li img{width:100%;border-radius:12px}
 .custom-slot:empty{display:none}
 .custom-widget{margin:18px 0;text-align:center;overflow-x:auto}
+.announce{background:linear-gradient(90deg,#0d5c38,#0b3d28);color:#fff;text-align:center;
+  padding:10px 16px;font-weight:700}
+.announce.hide{display:none}

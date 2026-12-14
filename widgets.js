@@ -248,7 +248,7 @@ addViewBadges();
     var type=document.getElementById("oType").value;
     var detail=document.getElementById("oDetail").value.trim();
     var text="আসসালামু আলাইকুম, আমি "+(name||"")+"। আমার "+type+" ডিজাইন লাগবে।"+(detail?" বিবরণ: "+detail:"");
-    window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
+    window.open("https://wa.me/"+((window.MT_SETTINGS&&window.MT_SETTINGS.whatsapp)||"8801855875571")+"?text="+encodeURIComponent(text),"_blank");
   });
 })();
 
@@ -296,7 +296,7 @@ addViewBadges();
   });
   document.getElementById("wallDlgDonate").addEventListener("click",function(){
     var text="আসসালামু আলাইকুম, Muse Tech ওয়েবসাইট থেকে আমি ডোনেট করতে চাই। কীভাবে পাঠাবো জানাবেন।";
-    window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
+    window.open("https://wa.me/"+((window.MT_SETTINGS&&window.MT_SETTINGS.whatsapp)||"8801855875571")+"?text="+encodeURIComponent(text),"_blank");
   });
 })();
 
@@ -319,3 +319,16 @@ addViewBadges();
     });
   }).catch(function(){});
 })();
+
+/* site settings from admin panel */
+window.MT_SETTINGS={};
+fetch("settings.json?v="+Date.now()).then(function(r){return r.json();}).then(function(st){
+  window.MT_SETTINGS=st||{};
+  var bar=document.getElementById("announceBar");
+  if(bar && st.announcementOn && st.announcement){
+    bar.textContent=st.announcement; bar.classList.remove("hide");
+  }
+  if(st.donateOn===false){
+    var d=document.getElementById("wallDlgDonate"); if(d) d.style.display="none";
+  }
+}).catch(function(){});
