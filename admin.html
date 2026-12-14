@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#03130c;--card:#07301f;--card2:#0b3d28;--gold:#eebd5a;--gold2:#f6d98a;--ink:#eef7f0;--muted:#a9c4b2;--line:rgba(238,189,90,.28);--danger:#ff8a7a}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",sans-serif;line-height:1.55}
+html,body{overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",sans-serif;line-height:1.55}
 .wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
 h1{font-family:"Noto Serif Bengali",serif;font-size:1.7rem;margin:10px 0 2px}
 h1 span{color:var(--gold)}
@@ -28,7 +28,7 @@ textarea{min-height:90px}
 .tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;
   padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
 .tabs button.on{background:var(--gold);color:#231a05}
-.item{display:flex;gap:12px;align-items:center;background:rgba(4,23,15,.55);border:1px solid var(--line);
+.item{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:rgba(4,23,15,.55);border:1px solid var(--line);
   border-radius:14px;padding:10px 12px;margin:8px 0}
 .item img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;background:#000}
 .item .t{flex:1;min-width:0}
