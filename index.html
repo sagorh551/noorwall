@@ -1209,5 +1209,30 @@ toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"sm
     document.body.appendChild(sc);
   })();
 </script>
+
+<div id="stickyAd" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:999;background:rgba(4,26,17,.96);padding:6px 34px 6px 6px;text-align:center;border-top:1px solid rgba(238,189,90,.35)">
+  <button id="stickyAdClose" aria-label="বন্ধ করুন" style="position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:none;background:#123d29;color:#f4e7c8;font-size:15px;cursor:pointer">✕</button>
+  <div id="stickyAdFrame" style="display:flex;justify-content:center;line-height:0"></div>
+</div>
+<script>
+(function(){
+  if(window.innerWidth>=760) return;
+  if(sessionStorage.getItem('mt-sticky-closed')) return;
+  var cf=location.hostname.indexOf('pages.dev')>-1;
+  var key=cf?'7288e3e07a7209c61e5af367e8f4bfee':'7768edd98604ed8f64b8d4099ecba24d';
+  var bar=document.getElementById('stickyAd');
+  bar.style.display='block';
+  document.body.style.paddingBottom='72px';
+  window.atOptions={key:key,format:'iframe',height:50,width:320,params:{}};
+  var sc=document.createElement('script');
+  sc.setAttribute('data-cfasync','false');
+  sc.src='https://bauval.org/22/'+key;
+  document.getElementById('stickyAdFrame').appendChild(sc);
+  document.getElementById('stickyAdClose').onclick=function(){
+    bar.style.display='none'; document.body.style.paddingBottom='';
+    sessionStorage.setItem('mt-sticky-closed','1');
+  };
+})();
+</script>
 </body>
 </html>
