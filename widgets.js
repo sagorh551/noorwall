@@ -239,3 +239,15 @@ addViewBadges();
   }
 });
 })();
+
+/* order submit -> WhatsApp */
+(function(){
+  var btn=document.getElementById("oSend"); if(!btn) return;
+  btn.addEventListener("click",function(){
+    var name=document.getElementById("oName").value.trim();
+    var type=document.getElementById("oType").value;
+    var detail=document.getElementById("oDetail").value.trim();
+    var text="আসসালামু আলাইকুম, আমি "+(name||"")+"। আমার "+type+" ডিজাইন লাগবে।"+(detail?" বিবরণ: "+detail:"");
+    window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
+  });
+})();

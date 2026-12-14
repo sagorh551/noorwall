@@ -108,3 +108,12 @@
   background:rgba(4,23,15,.7);border:1px solid var(--line-dark);color:var(--gold2);cursor:pointer;font-size:1rem}
 .tech-embed{aspect-ratio:16/9;background:#000}
 .tech-embed iframe{width:100%;height:100%;border:0;display:block}
+/* order submit form */
+.order-form{margin-top:26px;background:linear-gradient(160deg,rgba(11,61,40,.9),rgba(4,23,15,.95));
+  border:1px solid var(--line-dark);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.order-form h3{color:#fff;font-size:1.3rem}
+.order-form p{color:var(--muted)}
+.order-form label{display:block;color:var(--gold2);font-weight:700;margin:14px 0 5px}
+.order-form input,.order-form select,.order-form textarea{width:100%;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:#04170f;color:var(--ink);font:inherit}
+.order-form .btn{margin-top:16px}

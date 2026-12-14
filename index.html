@@ -697,6 +697,18 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
         </div>
       </div>
     </div>
+    <div class="order-form">
+      <h3>কাজ সাবমিট করুন</h3>
+      <p>কী ডিজাইন লাগবে লিখে সাবমিট করুন — WhatsApp-এ সরাসরি মেসেজ চলে যাবে।</p>
+      <label>আপনার নাম<input id="oName" placeholder="নাম লিখুন"></label>
+      <label>কী কাজ লাগবে
+        <select id="oType">
+          <option>থাম্বনেইল</option><option>পোস্টার / ব্যানার</option><option>লোগো</option>
+          <option>সোশ্যাল মিডিয়া পোস্ট</option><option>ভিডিও এডিটিং</option><option>অন্য কিছু</option>
+        </select></label>
+      <label>কাজের বিবরণ<textarea id="oDetail" rows="3" placeholder="কী লেখা থাকবে, কোন রঙ, কবে লাগবে — লিখুন"></textarea></label>
+      <button type="button" class="btn btn-gold" id="oSend">WhatsApp-এ সাবমিট করুন</button>
+    </div>
   </div>
 </section>
 
@@ -732,6 +744,7 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
         <a href="https://www.facebook.com/profile.php?id=61597310101001" target="_blank" rel="noopener">Facebook — Noor-e-Hidayah Bangla</a>
         <a href="https://www.behance.net/nkhphotography" target="_blank" rel="noopener">Behance পোর্টফোলিও</a>
         <a href="#order">অর্ডার করুন</a>
+        <a href="admin.html">অ্যাডমিন প্যানেল</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -1024,9 +1037,20 @@ function buildGallery(gridId, filterId, cats, items, cardClass, wide){
   buildFilters(filterEl, cats, function(id){ markFilter(filterEl, id); render(id); });
   render("all");
 }
-buildGallery("thumbGrid", "thumbFilters", THUMB_CATS, THUMBS, "thumb-card", true);
-buildGallery("posterGrid", "posterFilters", POSTER_CATS, POSTERS, "card poster-card", true);
-buildGallery("bizGrid", "bizFilters", BIZ_CATS, BIZ, "card biz-card", true);
+function buildAllGalleries(){
+  buildGallery("thumbGrid", "thumbFilters", THUMB_CATS, THUMBS, "thumb-card", true);
+  buildGallery("posterGrid", "posterFilters", POSTER_CATS, POSTERS, "card poster-card", true);
+  buildGallery("bizGrid", "bizFilters", BIZ_CATS, BIZ, "card biz-card", true);
+}
+/* অ্যাডমিন প্যানেল থেকে আপলোড করা ওয়ালপেপার/ডিজাইন */
+Promise.all([
+  fetch("extra-wallpapers.json?v=" + Date.now()).then(function(r){return r.json();}).catch(function(){return [];}),
+  fetch("extra-designs.json?v=" + Date.now()).then(function(r){return r.json();}).catch(function(){return [];})
+]).then(function(res){
+  if(res[0] && res[0].length){ WALLS = res[0].concat(WALLS); renderWalls(); }
+  if(res[1] && res[1].length){ POSTERS = res[1].concat(POSTERS); }
+  buildAllGalleries();
+});
 
 /* shorts thumbnails */
 var shortsGrid = document.getElementById("shortsGrid");
