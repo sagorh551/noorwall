@@ -41,10 +41,32 @@ ol.steps li{margin:6px 0}
 a{color:var(--gold2)}
 .hide{display:none}
 .note{color:var(--muted);font-size:.94rem}
+
+.topbar{position:sticky;top:0;z-index:10;background:rgba(3,19,12,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);margin:0 -16px;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.topbar .logo{width:40px;height:40px;border-radius:12px;background:var(--gold);color:#231a05;
+  display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+.topbar b{font-size:1.05rem}.topbar span{display:block;color:var(--muted);font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:16px;padding:16px}
+.stat b{font-size:1.7rem;color:var(--gold2);display:block;line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.switch{position:relative;width:48px;height:26px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch i{position:absolute;inset:0;background:#123c29;border:1px solid var(--line);border-radius:999px;transition:.2s}
+.switch i::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--muted);transition:.2s}
+.switch input:checked + i{background:#0d5c38}
+.switch input:checked + i::after{left:24px;background:var(--gold)}
+textarea.code{font-family:monospace;font-size:.85rem;min-height:140px;direction:ltr;text-align:left}
+.pos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.pos-grid label{margin:0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pos-grid input{width:auto;margin-right:6px}
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="topbar"><div class="logo">M</div><div><b>Muse Tech</b><span>অ্যাডমিন প্যানেল · পুরো কন্ট্রোল আপনার হাতে</span></div></div>
   <h1>Muse <span>Tech</span> — অ্যাডমিন প্যানেল</h1>
   <p class="sub">কোড ছাড়াই পোস্ট লিখুন, এডিট করুন, ওয়ালপেপার আর ডিজাইন আপলোড করুন। সাবমিট করলেই ১–২ মিনিটে ওয়েবসাইটে লাইভ হবে।</p>
   <div id="msg" role="status"></div>
@@ -65,12 +87,49 @@ a{color:var(--gold2)}
 
   <div id="panel" class="hide">
     <div class="tabs" role="tablist">
-      <button type="button" data-tab="tech" class="on">টেক নিউজ পোস্ট</button>
+      <button type="button" data-tab="dash" class="on">ড্যাশবোর্ড</button>
+      <button type="button" data-tab="tech">টেক নিউজ পোস্ট</button>
       <button type="button" data-tab="wall">ওয়ালপেপার আপলোড</button>
       <button type="button" data-tab="design">ডিজাইন সাবমিট</button>
+      <button type="button" data-tab="code">অ্যাড / উইজেট কোড</button>
     </div>
 
-    <section class="card" id="tab-tech">
+        <section class="card" id="tab-dash">
+      <h2>ড্যাশবোর্ড</h2>
+      <div class="stats">
+        <div class="stat"><b id="stVisitors">—</b><span>মোট ভিজিটর</span></div>
+        <div class="stat"><b id="stToday">—</b><span>আজকের ভিজিটর</span></div>
+        <div class="stat"><b id="stPosts">—</b><span>টেক নিউজ পোস্ট</span></div>
+        <div class="stat"><b id="stWalls">—</b><span>আপনার ওয়ালপেপার</span></div>
+        <div class="stat"><b id="stDesigns">—</b><span>আপনার ডিজাইন</span></div>
+        <div class="stat"><b id="stCodes">—</b><span>চালু অ্যাড/উইজেট কোড</span></div>
+      </div>
+      <p class="note">উপরের ট্যাব থেকে পোস্ট, ওয়ালপেপার, ডিজাইন আর অ্যাড/উইজেট কোড — সব নিজে কন্ট্রোল করুন।</p>
+    </section>
+
+    <section class="card hide" id="tab-code">
+      <h2 id="codeFormTitle">অ্যাড / উইজেট কোড বসান</h2>
+      <p class="note">যেকোনো জায়গা থেকে পাওয়া অ্যাড কোড বা উইজেট কোড এখানে বসান, আর বেছে নিন সাইটের কোথায় দেখাবে।</p>
+      <label>নাম দিন</label>
+      <input id="cName" placeholder="যেমন: উপরের ব্যানার অ্যাড / ঘড়ি উইজেট">
+      <label>কোডটা বসান (HTML/JavaScript)</label>
+      <textarea id="cCode" class="code" placeholder="<script>...</script>"></textarea>
+      <label>কোথায় দেখাবে?</label>
+      <div class="pos-grid" id="cPos">
+        <label><input type="radio" name="cpos" value="top"> সবার উপরে</label>
+        <label><input type="radio" name="cpos" value="above-widgets"> উইজেটের উপরে</label>
+        <label><input type="radio" name="cpos" value="below-widgets" checked> উইজেটের নিচে</label>
+        <label><input type="radio" name="cpos" value="below-tech"> টেক নিউজের নিচে</label>
+        <label><input type="radio" name="cpos" value="above-wallpaper"> ওয়ালপেপারের উপরে</label>
+        <label><input type="radio" name="cpos" value="bottom"> সবার নিচে</label>
+      </div>
+      <button class="btn" id="cSave" type="button">কোড সাবমিট করুন</button>
+      <button class="btn ghost hide" id="cCancel" type="button">বাতিল</button>
+      <h3>বসানো কোডগুলো (চালু/বন্ধ সুইচসহ)</h3>
+      <div id="codeList">লোড হচ্ছে…</div>
+    </section>
+
+<section class="card hide" id="tab-tech">
       <h2 id="techFormTitle">নতুন টেক নিউজ পোস্ট</h2>
       <label>পোস্টের শিরোনাম</label>
       <input id="pTitle" placeholder="যেমন: মোবাইলে ফ্রি ভিডিও এডিটিং শিখুন">
@@ -190,7 +249,7 @@ function ytId(url){
 function showPanel(){
   if(!token()) return;
   $("loginCard").classList.add("hide"); $("panel").classList.remove("hide");
-  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList");
+  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList"); loadCodes(); loadStats();
 }
 $("saveToken").addEventListener("click",function(){
   var t=$("token").value.trim(); if(!t){msg("কোডটা বসান",false);return;}
@@ -207,7 +266,7 @@ document.querySelectorAll(".tabs button").forEach(function(b){
   b.addEventListener("click",function(){
     document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("on");});
     b.classList.add("on");
-    ["tech","wall","design"].forEach(function(t){
+    ["dash","tech","wall","design","code"].forEach(function(t){
       $("tab-"+t).classList.toggle("hide", t!==b.dataset.tab); });
   });
 });
@@ -358,6 +417,75 @@ $("wCat").addEventListener("change",function(){
   $("wCatCustom").classList.toggle("hide", this.value!=="custom");
 });
 $("dSave").addEventListener("click",function(){submitImage("d");});
+
+/* custom ad/widget codes */
+var codes=[], codeEditIdx=-1;
+var POS_LABEL={top:"সবার উপরে","above-widgets":"উইজেটের উপরে","below-widgets":"উইজেটের নিচে",
+  "below-tech":"টেক নিউজের নিচে","above-wallpaper":"ওয়ালপেপারের উপরে",bottom:"সবার নিচে"};
+function loadCodes(){ loadJson("custom-widgets.json").then(function(c){ codes=c; renderCodes(); }); }
+function renderCodes(){
+  var el=$("codeList"); el.innerHTML=codes.length?"":"এখনো কোনো কোড বসাননি।";
+  codes.forEach(function(c,i){
+    var d=document.createElement("div"); d.className="item";
+    d.innerHTML='<div class="t"><b></b><span></span></div>'+
+      '<label class="switch"><input type="checkbox" '+(c.enabled!==false?"checked":"")+'><i></i></label>'+
+      '<button class="btn ghost small" type="button">এডিট</button>'+
+      '<button class="btn danger" type="button">মুছুন</button>';
+    d.querySelector("b").textContent=c.name;
+    d.querySelector("span").textContent=POS_LABEL[c.position]||c.position;
+    d.querySelector("input").addEventListener("change",function(){
+      c.enabled=this.checked;
+      saveJson("custom-widgets.json",codes,"Admin: toggle code")
+        .then(function(){ msg(c.enabled?"চালু হয়ে গেছে ✅":"বন্ধ হয়ে গেছে",true); })
+        .catch(function(e){ msg("হয়নি: "+e.message,false); loadCodes(); });
+    });
+    d.querySelectorAll("button")[0].addEventListener("click",function(){
+      codeEditIdx=i; $("codeFormTitle").textContent="কোড এডিট করুন";
+      $("cName").value=c.name; $("cCode").value=c.code;
+      document.querySelectorAll('input[name="cpos"]').forEach(function(r){ r.checked=r.value===c.position; });
+      $("cCancel").classList.remove("hide"); window.scrollTo({top:0,behavior:"smooth"});
+    });
+    d.querySelectorAll("button")[1].addEventListener("click",function(){
+      if(!confirm("এই কোডটা মুছে ফেলবেন?")) return;
+      codes.splice(i,1);
+      saveJson("custom-widgets.json",codes,"Admin: delete code")
+        .then(function(){ msg("মুছে গেছে",true); renderCodes(); })
+        .catch(function(e){ msg("হয়নি: "+e.message,false); loadCodes(); });
+    });
+    el.appendChild(d);
+  });
+  var st=$("stCodes"); if(st) st.textContent=codes.filter(function(c){return c.enabled!==false;}).length;
+}
+function clearCodeForm(){ codeEditIdx=-1; $("codeFormTitle").textContent="অ্যাড / উইজেট কোড বসান";
+  $("cName").value=""; $("cCode").value=""; $("cCancel").classList.add("hide"); }
+$("cCancel").addEventListener("click",clearCodeForm);
+$("cSave").addEventListener("click",function(){
+  var name=$("cName").value.trim(), code=$("cCode").value.trim();
+  if(!name){ msg("নাম দিন",false); return; }
+  if(!code){ msg("কোডটা বসান",false); return; }
+  var pos=document.querySelector('input[name="cpos"]:checked').value;
+  var item={id:"code-"+Date.now(),name:name,code:code,position:pos,enabled:true};
+  if(codeEditIdx>-1){ item.id=codes[codeEditIdx].id; item.enabled=codes[codeEditIdx].enabled!==false;
+    codes[codeEditIdx]=item; }
+  else codes.unshift(item);
+  $("cSave").disabled=true;
+  saveJson("custom-widgets.json",codes,"Admin: save code")
+    .then(function(){ msg("কোড সাবমিট হয়ে গেছে ✅ ১–২ মিনিটে সাইটে দেখাবে।",true);
+      clearCodeForm(); renderCodes(); })
+    .catch(function(e){ msg("সাবমিট হয়নি: "+e.message,false); loadCodes(); })
+    .finally(function(){ $("cSave").disabled=false; });
+});
+function loadStats(){
+  var ns="musetechbd-website";
+  var today=new Date().toISOString().slice(0,10);
+  fetch("https://abacus.jasoncameron.dev/get/"+ns+"/total-visits").then(function(r){return r.json();})
+    .then(function(j){ $("stVisitors").textContent=j.value; }).catch(function(){});
+  fetch("https://abacus.jasoncameron.dev/get/"+ns+"/visits-"+today).then(function(r){return r.json();})
+    .then(function(j){ $("stToday").textContent=j.value; }).catch(function(){});
+  loadJson("tech-posts.json").then(function(p){ $("stPosts").textContent=p.length; });
+  loadJson("extra-wallpapers.json").then(function(p){ $("stWalls").textContent=p.length; });
+  loadJson("extra-designs.json").then(function(p){ $("stDesigns").textContent=p.length; });
+}
 
 showPanel();
 </script>

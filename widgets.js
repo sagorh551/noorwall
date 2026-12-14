@@ -299,3 +299,23 @@ addViewBadges();
     window.open("https://wa.me/8801855875571?text="+encodeURIComponent(text),"_blank");
   });
 })();
+
+/* custom code/widgets from admin panel */
+(function(){
+  fetch("custom-widgets.json?v="+Date.now()).then(function(r){return r.json();}).then(function(items){
+    (items||[]).filter(function(x){return x.enabled!==false;}).forEach(function(item){
+      var slot=document.querySelector('[data-slot="'+item.position+'"]');
+      if(!slot) return;
+      var box=document.createElement("div");
+      box.className="custom-widget";
+      box.innerHTML=item.code||"";
+      slot.appendChild(box);
+      box.querySelectorAll("script").forEach(function(old){
+        var sc=document.createElement("script");
+        for(var i=0;i<old.attributes.length;i++) sc.setAttribute(old.attributes[i].name, old.attributes[i].value);
+        sc.textContent=old.textContent;
+        old.replaceWith(sc);
+      });
+    });
+  }).catch(function(){});
+})();
