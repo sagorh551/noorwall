@@ -89,6 +89,36 @@ nav.bottom button{background:none;border:none;color:var(--muted);font:inherit;fo
 nav.bottom button .ico{display:block;font-size:1.35rem;line-height:1.25}
 nav.bottom button.on{color:var(--gold2)}
 @media(min-width:760px){ nav.bottom button{font-size:.9rem} }
+
+/* Matrix-style dashboard */
+.stat:nth-child(1){background:linear-gradient(145deg,#1e88e5,#1565c0)}
+.stat:nth-child(2){background:linear-gradient(145deg,#43a047,#2e7d32)}
+.stat:nth-child(3){background:linear-gradient(145deg,#fb8c00,#ef6c00)}
+.stat:nth-child(4){background:linear-gradient(145deg,#e53935,#c62828)}
+.stat:nth-child(5){background:linear-gradient(145deg,#8e24aa,#6a1b9a)}
+.stat:nth-child(6){background:linear-gradient(145deg,#00897b,#00695c)}
+.stat{border:none;color:#fff}
+.stat b{color:#fff}.stat span{color:rgba(255,255,255,.88)}
+.menu button:nth-child(1){background:linear-gradient(145deg,#1e88e5,#1565c0)}
+.menu button:nth-child(2){background:linear-gradient(145deg,#43a047,#2e7d32)}
+.menu button:nth-child(3){background:linear-gradient(145deg,#fb8c00,#ef6c00)}
+.menu button:nth-child(4){background:linear-gradient(145deg,#e53935,#c62828)}
+.menu button:nth-child(5){background:linear-gradient(145deg,#3949ab,#283593)}
+.menu button{border:none;color:#fff}
+.menu span{color:rgba(255,255,255,.88)}
+.chart-box{background:#fff;border-radius:16px;padding:16px;margin-top:14px;color:#263238}
+.chart-box h3{margin:0 0 4px;color:#263238}
+.chart-box p{margin:0 0 8px;color:#78909c;font-size:.9rem}
+#visitorChart{width:100%;height:180px;display:block}
+@media(min-width:900px){
+  body{padding-left:230px}
+  nav.bottom{left:0;right:auto;top:0;bottom:0;width:230px;border-top:none;border-right:1px solid var(--line)}
+  nav.bottom .in{display:flex;flex-direction:column;padding:84px 14px 14px;gap:6px}
+  nav.bottom button{text-align:left;font-size:1rem;padding:13px 16px;border-radius:12px}
+  nav.bottom button .ico{display:inline;font-size:1.15rem;margin-right:10px}
+  nav.bottom button.on{background:#1565c0;color:#fff}
+  header{margin-left:-230px;padding-left:230px}
+}
 </style>
 </head>
 <body>
@@ -127,6 +157,11 @@ nav.bottom button.on{color:var(--gold2)}
         <div class="stat"><b id="stWalls">—</b><span>🖼️ আমার ওয়ালপেপার</span></div>
         <div class="stat"><b id="stDesigns">—</b><span>🎨 আমার ডিজাইন</span></div>
         <div class="stat"><b id="stCodes">—</b><span>🧩 চালু অ্যাড/উইজেট</span></div>
+      </div>
+      <div class="chart-box">
+        <h3>📈 ভিজিটর গ্রাফ</h3>
+        <p>শেষ ৭ দিনে প্রতিদিন কতজন ওয়েবসাইটে এসেছে</p>
+        <canvas id="visitorChart" width="800" height="360"></canvas>
       </div>
       <div class="menu">
         <button type="button" data-tab="tech"><span class="ico">📰</span><b>টেক নিউজ পোস্ট</b><span>নতুন পোস্ট লিখুন, আগেরটা এডিট করুন</span></button>
@@ -413,7 +448,7 @@ function ytId(url){
 function showPanel(){
   if(!token()) return;
   $("loginCard").classList.add("hide"); $("panel").classList.remove("hide");
-  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList"); loadCodes(); loadStats(); loadSettings();
+  loadTech(); loadList("extra-wallpapers.json","wallList"); loadList("extra-designs.json","designList"); loadCodes(); loadStats(); loadSettings(); loadChart();
 }
 $("saveToken").addEventListener("click",function(){
   var t=$("token").value.trim(); if(!t){msg("কোডটা বসান",false);return;}
@@ -680,6 +715,41 @@ $("backupBtn").addEventListener("click",function(){
     msg("ব্যাকআপ ডাউনলোড হয়ে গেছে ✅",true);
   });
 });
+
+function loadChart(){
+  var ns="musetechbd-website", days=[], labels=[];
+  var bnD=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+  for(var i=6;i>=0;i--){
+    var d=new Date(Date.now()-i*864e5);
+    days.push(d.toISOString().slice(0,10)); labels.push(bnD[d.getDay()]);
+  }
+  Promise.all(days.map(function(day){
+    return fetch("https://abacus.jasoncameron.dev/get/"+ns+"/visits-"+day)
+      .then(function(r){return r.json();}).then(function(j){return j.value||0;}).catch(function(){return 0;});
+  })).then(function(vals){
+    var c=$("visitorChart"); if(!c) return;
+    var ctx=c.getContext("2d"), W=c.width, H=c.height, pad=44;
+    var max=Math.max.apply(null,vals.concat([5]));
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle="#eceff1"; ctx.lineWidth=1;
+    for(var g=0;g<=4;g++){ var y=pad+(H-2*pad)*g/4;
+      ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke();
+      ctx.fillStyle="#90a4ae"; ctx.font="22px Hind Siliguri";
+      ctx.fillText(Math.round(max*(1-g/4)), 4, y+7); }
+    function pt(i){ return [pad+(W-2*pad)*i/6, H-pad-(H-2*pad)*vals[i]/max]; }
+    ctx.beginPath();
+    vals.forEach(function(v,i){ var p=pt(i); i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]); });
+    ctx.strokeStyle="#1e88e5"; ctx.lineWidth=4; ctx.lineJoin="round"; ctx.stroke();
+    ctx.lineTo(W-pad,H-pad); ctx.lineTo(pad,H-pad); ctx.closePath();
+    ctx.fillStyle="rgba(30,136,229,.14)"; ctx.fill();
+    vals.forEach(function(v,i){ var p=pt(i);
+      ctx.beginPath(); ctx.arc(p[0],p[1],7,0,7); ctx.fillStyle="#ef6c00"; ctx.fill();
+      ctx.fillStyle="#37474f"; ctx.font="bold 24px Hind Siliguri"; ctx.textAlign="center";
+      ctx.fillText(v,p[0],p[1]-16);
+      ctx.fillStyle="#78909c"; ctx.font="22px Hind Siliguri";
+      ctx.fillText(labels[i],p[0],H-12); ctx.textAlign="left"; });
+  });
+}
 
 showPanel();
 </script>
