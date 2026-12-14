@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://musetechbd.netlify.app/sitemap.xml
+Sitemap: https://musetechbd.pages.dev/sitemap.xml

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://musetechbd.netlify.app/</loc>
+    <loc>https://musetechbd.pages.dev/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
-  <url><loc>https://musetechbd.netlify.app/muse-guide.html</loc></url>
-  <url><loc>https://musetechbd.netlify.app/karpathy-skill.html</loc></url>
+  <url><loc>https://musetechbd.pages.dev/muse-guide.html</loc></url>
+  <url><loc>https://musetechbd.pages.dev/karpathy-skill.html</loc></url>
 </urlset>
