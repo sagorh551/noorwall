@@ -45,3 +45,29 @@
 .welcome-toast .wt-close{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;
   background:none;border:1px solid var(--line);color:var(--gold2);cursor:pointer;font-size:1rem;line-height:1}
 @media (prefers-reduced-motion:reduce){.welcome-toast{transition:none}}
+/* social icon buttons (topbar) */
+.soc-row{display:inline-flex;gap:8px;align-items:center;margin-left:auto}
+.topbar .soc{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;
+  color:#fff;text-decoration:none;padding:0;transition:transform .15s ease,filter .15s ease}
+.topbar .soc:hover{transform:translateY(-2px);filter:brightness(1.15);color:#fff}
+.soc-fb{background:#1877f2}.soc-yt{background:#e62117}.soc-pin{background:#bd081c}.soc-be{background:#1769ff}
+/* guide post cards with thumbnails */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.guide-card{display:block;text-decoration:none;background:linear-gradient(160deg,rgba(11,61,40,.85),rgba(4,23,15,.92));
+  border:1px solid var(--line-dark);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .18s ease,border-color .18s ease}
+.guide-card:hover{transform:translateY(-3px);border-color:var(--gold)}
+.guide-thumb{position:relative;display:flex;flex-direction:column;justify-content:center;gap:6px;
+  aspect-ratio:16/8;padding:20px 22px;color:#fff;overflow:hidden}
+.guide-thumb::after{content:"";position:absolute;right:-40px;top:-40px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(238,189,90,.5),transparent 70%)}
+.guide-thumb-muse{background:linear-gradient(120deg,#07301f,#0b4d33 55%,#123a6b)}
+.guide-thumb-skill{background:linear-gradient(120deg,#1a1033,#3b1d6e 55%,#0b3d28)}
+.guide-kicker{align-self:flex-start;background:var(--gold);color:#231a05;font-weight:700;font-size:.8rem;
+  padding:2px 12px;border-radius:999px;position:relative;z-index:1}
+.guide-thumb-title{font-family:"Noto Serif Bengali",serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:800;
+  line-height:1.2;position:relative;z-index:1}
+.guide-thumb-sub{color:var(--gold2);font-weight:700;position:relative;z-index:1}
+.guide-body{display:block;padding:14px 18px 16px}
+.guide-body strong{display:block;color:#fff;font-size:1.05rem}
+.guide-body span{color:var(--muted);font-size:.92rem}
