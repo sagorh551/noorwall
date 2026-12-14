@@ -401,17 +401,17 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 <div class="wrap ad-wrap">
   <div class="ad-slot ad-leaderboard">
     <span class="ad-label">বিজ্ঞাপন</span>
-    <div class="ad-frame">
+    <div class="ad-frame" id="topAdFrame">
 <script>
-  atOptions = {
-    'key' : 'a1982aa1ee861f740d0cf8af0bc4ccea',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
+  /* মোবাইলে 320x50, ডেস্কটপে 728x90 */
+  (function(){
+    var mobile = window.innerWidth < 760;
+    window.atOptions = mobile
+      ? {key:'7768edd98604ed8f64b8d4099ecba24d', format:'iframe', height:50, width:320, params:{}}
+      : {key:'a1982aa1ee861f740d0cf8af0bc4ccea', format:'iframe', height:90, width:728, params:{}};
+    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><\/script>');
+  })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/a1982aa1ee861f740d0cf8af0bc4ccea"></script>
     </div>
   </div>
 </div>
@@ -467,6 +467,11 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 </section>
 
 <div class="wrap custom-slot" data-slot="below-tech"></div>
+<div class="wrap"><div class="ad-slot" style="margin:18px 0">
+  <span class="ad-label">বিজ্ঞাপন</span>
+  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d1ad6806ea933762f7cfae217e8b7957"></script>
+  <div id="container-d1ad6806ea933762f7cfae217e8b7957"></div>
+</div></div>
 <section class="guides" aria-label="গাইড ও ফ্রি টুলস" style="padding:26px 0 0">
   <div class="wrap">
     <div class="sec-head">
