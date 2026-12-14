@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karpathy Skill — ০ লাইন কোড, ২.৪ লাখ স্টার | Muse Tech</title>
+<meta name="description" content="andrej-karpathy-skills: একটাই ৬৫ লাইনের CLAUDE.md ফাইল, যা Claude Code ও Cursor-কে অনুমান করে ভুল কোড লেখা থেকে থামায়। GitHub লিংক ও ইনস্টল গাইড সহজ বাংলায়।">
+<link rel="canonical" href="https://musetechbd.netlify.app/karpathy-skill.html">
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#150a2e;color:#f3efff;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:24px 18px 48px}
+  .brand{color:#ffb03a;font-weight:700;letter-spacing:.04em}
+  h1{font-size:30px;line-height:1.35;margin:10px 0 6px;color:#ffffff}
+  h2{font-size:21px;color:#ffc46b;margin:30px 0 8px}
+  .card{background:#22124a;border:1px solid #432a7d;border-radius:16px;padding:18px;margin:16px 0}
+  .warn{border-color:#8a5a1d;background:#2a1f08}
+  code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+  pre{background:#0d0620;border:1px solid #432a7d;border-radius:12px;padding:14px;overflow-x:auto;font-size:14px;line-height:1.55}
+  ol,ul{padding-left:22px} li{margin:6px 0}
+  a{color:#ffc46b}
+  .small{font-size:14px;opacity:.85}
+  .big{font-size:20px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">MUSE TECH</div>
+  <h1>০ লাইন কোড, তবু ২.৪ লাখ স্টার — Karpathy Skill</h1>
+  <p>একটা ছোট্ট ফাইল, যা AI-কে ভুল কোড লেখা থেকে থামায়। সহজ বাংলায় পুরো গাইড।</p>
+
+  <div class="card">
+    <p class="big" style="margin-top:0">অফিসিয়াল GitHub লিংক</p>
+    <p><a href="https://github.com/multica-ai/andrej-karpathy-skills">github.com/multica-ai/andrej-karpathy-skills</a></p>
+    <p class="small">যাচাই করা তথ্য (১৪ ডিসেম্বর ২০২৬): ২,৪১,০০০+ স্টার, ২৩,৯৮০ ফর্ক, MIT লাইসেন্স — সম্পূর্ণ ফ্রি। ভেতরে কোড নেই, আছে শুধু একটা <b>CLAUDE.md</b> ফাইল: ৬৫ লাইন, মাত্র ২.৩ KB।</p>
+  </div>
+
+  <h2>সমস্যাটা কী?</h2>
+  <p>Claude Code বা Cursor দিয়ে কোড লেখালে AI প্রায়ই তিনটা ভুল করে:</p>
+  <ul>
+    <li>না জিজ্ঞেস করে নিজে অনুমান করে ভুল জিনিস বানিয়ে ফেলে।</li>
+    <li>৫০ লাইনের কাজে ১,০০০ লাইনের ভারী কোড লিখে ফেলে।</li>
+    <li>যে কোড বোঝে না, সেটাও বদলে দিয়ে চলতি কাজ ভেঙে ফেলে।</li>
+  </ul>
+  <p>OpenAI-এর সহ-প্রতিষ্ঠাতা <b>Andrej Karpathy</b> এই ভুলগুলো নিয়ে লিখেছিলেন। সেই লেখা থেকেই এই ফাইলের ৪টা নিয়ম বানানো।</p>
+
+  <h2>৪টা নিয়ম</h2>
+  <ol>
+    <li><b>আগে ভাবো, তারপর কোড (Think Before Coding)</b> — বুঝতে না পারলে অনুমান না করে আগে জিজ্ঞেস করবে।</li>
+    <li><b>সহজ রাখো (Simplicity First)</b> — যতটুকু দরকার ঠিক ততটুকুই কোড, বাড়তি কিছু না।</li>
+    <li><b>শুধু দরকারি জায়গায় হাত দাও (Surgical Changes)</b> — যা বদলাতে বলা হয়েছে শুধু সেটাই বদলাবে, পাশের ফাইল ছোঁবে না।</li>
+    <li><b>যাচাই করে শেষ করো (Goal-Driven Execution)</b> — টেস্ট চালিয়ে নিশ্চিত হয়ে তারপর কাজ শেষ বলবে।</li>
+  </ol>
+
+  <h2>ইনস্টল করবেন কীভাবে?</h2>
+  <p><b>উপায় ১ — Claude Code প্লাগইন (সব প্রজেক্টে কাজ করবে)</b></p>
+  <p>Claude Code-এর ভেতরে পরপর দুটো কমান্ড দিন:</p>
+  <pre>/plugin marketplace add forrestchang/andrej-karpathy-skills
+/plugin install andrej-karpathy-skills@karpathy-skills</pre>
+  <p><b>উপায় ২ — শুধু একটা প্রজেক্টের জন্য</b></p>
+  <p>প্রজেক্টের ফোল্ডারে টার্মিনালে এই কমান্ড দিলে CLAUDE.md ফাইলটা নেমে আসবে:</p>
+  <pre>curl -o CLAUDE.md https://raw.githubusercontent.com/forrestchang/andrej-karpathy-skills/main/CLAUDE.md</pre>
+  <p>আগে থেকে CLAUDE.md থাকলে নতুনটা নিচে যোগ করুন, পুরানোটা মুছবেন না।</p>
+  <p><b>Cursor ব্যবহারকারীদের জন্য:</b> রিপোর ভেতরেই Cursor রুল (.cursor/rules) দেওয়া আছে — প্রজেক্টটা Cursor-এ খুললেই নিয়মগুলো চালু হবে।</p>
+
+  <div class="card warn">
+    <h2 style="margin-top:0">সাবধানতা</h2>
+    <ul>
+      <li>শুধু উপরের অফিসিয়াল GitHub লিংক থেকেই নিন। একই নামে ভুয়া রিপো থাকতে পারে।</li>
+      <li>এই ফাইল AI-এর আচরণ ভালো করে, কিন্তু AI-কে অন্ধভাবে বিশ্বাস করা যাবে না — কোড নিজে যাচাই করুন।</li>
+      <li>ছোটখাটো কাজে এত কড়াকড়ি দরকার নেই; বড় কাজেই এর আসল উপকার।</li>
+    </ul>
+  </div>
+
+  <h2>আরো গাইড</h2>
+  <ul>
+    <li><a href="muse-guide.html">বাংলাদেশ থেকে Muse কীভাবে খুলবেন — গাইড + ফ্রি কোড</a></li>
+    <li><a href="https://musetechbd.netlify.app/">Muse Tech হোমপেজ</a></li>
+  </ul>
+  <p class="small">প্রতিদিনের দরকারি টেক টিপস পেতে Muse Tech-এর Facebook Page আর YouTube চ্যানেল (@musetechbd) ফলো করুন।</p>
+</div>
+</body>
+</html>
