@@ -406,9 +406,10 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
   /* মোবাইলে 320x50, ডেস্কটপে 728x90 */
   (function(){
     var mobile = window.innerWidth < 760;
+    var cf = location.hostname.indexOf('pages.dev') > -1;
     window.atOptions = mobile
-      ? {key:'7768edd98604ed8f64b8d4099ecba24d', format:'iframe', height:50, width:320, params:{}}
-      : {key:'a1982aa1ee861f740d0cf8af0bc4ccea', format:'iframe', height:90, width:728, params:{}};
+      ? {key:(cf?'7288e3e07a7209c61e5af367e8f4bfee':'7768edd98604ed8f64b8d4099ecba24d'), format:'iframe', height:50, width:320, params:{}}
+      : {key:(cf?'2ab074718cce1c4689b39e04139f2239':'a1982aa1ee861f740d0cf8af0bc4ccea'), format:'iframe', height:90, width:728, params:{}};
     document.write('<script data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><\/script>');
   })();
 </script>
@@ -469,8 +470,15 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
 <div class="wrap custom-slot" data-slot="below-tech"></div>
 <div class="wrap"><div class="ad-slot" style="margin:18px 0">
   <span class="ad-label">বিজ্ঞাপন</span>
-  <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/d1ad6806ea933762f7cfae217e8b7957"></script>
-  <div id="container-d1ad6806ea933762f7cfae217e8b7957"></div>
+  <script>
+    (function(){
+      var cf = location.hostname.indexOf('pages.dev') > -1;
+      var key = cf ? 'b6c2c9395f90df683a3468a507901971' : 'd1ad6806ea933762f7cfae217e8b7957';
+      var path = cf ? '23' : '21';
+      document.write('<script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/' + path + '/' + key + '"><\/script>');
+      document.write('<div id="container-' + key + '"></div>');
+    })();
+  </script>
 </div></div>
 <section class="guides" aria-label="গাইড ও ফ্রি টুলস" style="padding:26px 0 0">
   <div class="wrap">
@@ -548,15 +556,12 @@ dialog button:hover{border-color:var(--gold2);color:var(--gold2)}
       <span class="ad-label">বিজ্ঞাপন</span>
       <div class="ad-frame">
 <script>
-  atOptions = {
-    'key' : 'fcde6284a4c9963ae583a477a60f0890',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
+  (function(){
+    var cf = location.hostname.indexOf('pages.dev') > -1;
+    window.atOptions = {key:(cf?'a4cc85984c8a0bff71fb00b2ecd41475':'fcde6284a4c9963ae583a477a60f0890'), format:'iframe', height:250, width:300, params:{}};
+    document.write('<script data-cfasync="false" src="https://bauval.org/22/' + window.atOptions.key + '"><\/script>');
+  })();
 </script>
-<script data-cfasync="false" src="https://bauval.org/22/fcde6284a4c9963ae583a477a60f0890"></script>
       </div>
     </div>
   </div>
@@ -1194,6 +1199,15 @@ toTop.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"sm
 </script>
 <script src="tech-posts.js" defer></script>
 <script src="widgets.js" defer></script>
-<script data-cfasync="false" src="https://bauval.org/14/c02dc7230e0d4c18c960fd7d1e6b90c5"></script>
+<script>
+  (function(){
+    var cf = location.hostname.indexOf('pages.dev') > -1;
+    var key = cf ? '4c57930f1bd23248c66b21e8a13d4f18' : 'c02dc7230e0d4c18c960fd7d1e6b90c5';
+    var sc = document.createElement('script');
+    sc.setAttribute('data-cfasync','false');
+    sc.src = 'https://bauval.org/14/' + key;
+    document.body.appendChild(sc);
+  })();
+</script>
 </body>
 </html>

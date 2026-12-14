@@ -277,9 +277,9 @@ addViewBadges();
     sv.textContent=saved().some(function(x){return x.src===w.src;})?"🔖 সেভ করা আছে":"🔖 সেভ করুন";
     if(!adLoaded){
       adLoaded=true;
-      window.atOptions={key:"fcde6284a4c9963ae583a477a60f0890",format:"iframe",height:250,width:300,params:{}};
+      var cfAd=location.hostname.indexOf("pages.dev")>-1; var adKey=cfAd?"a4cc85984c8a0bff71fb00b2ecd41475":"fcde6284a4c9963ae583a477a60f0890"; window.atOptions={key:adKey,format:"iframe",height:250,width:300,params:{}};
       var sc=document.createElement("script"); sc.setAttribute("data-cfasync","false");
-      sc.src="https://bauval.org/22/fcde6284a4c9963ae583a477a60f0890";
+      sc.src="https://bauval.org/22/"+adKey;
       document.getElementById("wallDlgAd").appendChild(sc);
     }
     if(dlg.showModal && !dlg.open) dlg.showModal();
