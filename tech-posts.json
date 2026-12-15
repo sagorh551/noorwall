@@ -1,5 +1,22 @@
 [
   {
+    "id": "github-repo-install",
+    "date": "১৫ ডিসেম্বর ২০২৬",
+    "title": "GitHub repo ইনস্টল করবে কীভাবে? একদম সহজ গাইড!",
+    "sub": "README পড়া, Download ZIP, Releases আর skill লিংক — নতুনদের জন্য ধাপে ধাপে",
+    "youtube": "fv7Qcq_T6bA",
+    "facebook": "https://www.facebook.com/reel/1176667381772698/",
+    "guide": [
+      "GitHub-এ repo-টা খুঁজুন, তারপর আগে README ফাইলটা পড়ুন — ইনস্টলের নিয়ম ওখানেই লেখা থাকে।",
+      "সবুজ Code বাটনে ক্লিক করে Download ZIP নিন। কোডার হলে git clone-ও করতে পারেন।",
+      "অ্যাপ হলে Releases অংশ থেকে ডাউনলোড করুন — সেখানেই তৈরি অ্যাপ থাকে।",
+      "skill হলে repo লিংকটা কপি করে Muse-কে দিয়ে দিন, বাকিটা Muse বুঝিয়ে দেবে।",
+      "সাবধান: অচেনা .exe ফাইল বা কমান্ড না বুঝে চালাবেন না। আগে stars, license আর শেষ আপডেটের তারিখ দেখে নিন।",
+      "Muse ইনভাইট কোড: 8ET1J7 — muse.ai/join থেকে জয়েনের ৪৮ ঘণ্টার মধ্যে অ্যাপে Settings > Redeem token, ওয়েবে Settings > General > Usage > Redeem invite code-এ কোড দিলে অফারের শর্ত অনুযায়ী দুজনেই ১ বিলিয়ন টোকেন পেতে পারেন।"
+    ],
+    "note": "repo মানেই ভয়ের কিছু না — README পড়লেই অর্ধেক কাজ শেষ। অচেনা ফাইল চালানোর আগে যাচাই করা সবচেয়ে জরুরি।"
+  },
+  {
     "id": "muse-long-video",
     "date": "১৫ ডিসেম্বর ২০২৬",
     "title": "Muse দিয়ে লং ভিডিও বানাবে কীভাবে? এক ক্লিকে না, এইভাবে!",
