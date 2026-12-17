@@ -152,6 +152,9 @@
         .cover-platform{position:absolute;left:16px;top:42px;z-index:2;color:rgba(255,255,255,.85);font-size:.72rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
         .icon-label{display:block;margin-top:4px;font-size:9px;line-height:1;color:#cbd5e1;text-align:center}
         .icon-with-name{display:flex;flex-direction:column;align-items:center}
+
+        .direct-follow{display:inline-flex;align-items:center;background:rgba(255,255,255,.95);border-radius:10px;padding:3px 6px;min-height:34px;position:relative;z-index:2}
+        .direct-follow iframe{max-width:190px}
     </style>
 </head>
 <body class="relative selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -279,7 +282,7 @@
                     <div class="mb-2">
                         <span class="text-cyan-400 text-xs font-semibold tracking-wider uppercase">আমার সব প্ল্যাটফর্ম</span>
                         <h2 class="text-2xl sm:text-3xl font-bold mt-1">সোশ্যাল প্রোফাইল ও চ্যানেল কার্ড</h2>
-                        <p class="text-xs text-slate-400 mt-1">প্রতিটা কার্ডের লোগো সরাসরি চ্যানেল/পেজ থেকে আসে — ওখানে লোগো বদলালে এখানেও নিজে নিজে বদলে যাবে।</p>
+                        <p class="text-xs text-slate-400 mt-1">লোগো সরাসরি চ্যানেল/পেজ থেকে আসে — ওখানে বদলালে এখানেও বদলে যাবে। YouTube, Facebook আর Pinterest কার্ডে এখান থেকেই সরাসরি সাবস্ক্রাইব/ফলো করা যাবে, আইডিতে যাওয়া লাগবে না।</p>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -293,10 +296,10 @@
                                     <p class="text-xs text-cyan-300">Facebook প্রোফাইল • sagorh504</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-700 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-700 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">f</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">শাহাদাত হোসেন</span>
-                                <a href="https://www.facebook.com/sagorh504" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
+                                <span class="direct-follow"><span class="fb-follow" data-href="https://www.facebook.com/sagorh504" data-layout="button_count" data-size="large" data-show-faces="false"></span></span><a href="https://www.facebook.com/sagorh504" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -310,10 +313,10 @@
                                     <p class="text-xs text-cyan-300">YouTube • ইসলামিক</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-950 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-emerald-800 via-teal-700 to-emerald-950 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">▶</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Noor-e-Hidayah Bangla</span>
-                                <a href="https://www.youtube.com/@noorehidayahbangla" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
+                                <span class="direct-follow"><span class="g-ytsubscribe" data-channelid="UCCfX3qVoWsQ2jtz7RrVRSzA" data-layout="default" data-count="default"></span></span><a href="https://www.youtube.com/@noorehidayahbangla" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -327,10 +330,10 @@
                                     <p class="text-xs text-cyan-300">Facebook পেজ • ইসলামিক</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-emerald-700 via-green-700 to-teal-800 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-emerald-700 via-green-700 to-teal-800 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">f</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Noor-e-Hidayah Bangla</span>
-                                <a href="https://www.facebook.com/profile.php?id=61597310101001" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
+                                <span class="direct-follow"><span class="fb-like" data-href="https://www.facebook.com/profile.php?id=61597310101001" data-width="" data-layout="button_count" data-action="like" data-size="large" data-share="false"></span></span><a href="https://www.facebook.com/profile.php?id=61597310101001" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -344,10 +347,10 @@
                                     <p class="text-xs text-cyan-300">YouTube • টেকনোলজি</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-cyan-700 via-blue-700 to-slate-900 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-cyan-700 via-blue-700 to-slate-900 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">▶</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Muse Tech</span>
-                                <a href="https://www.youtube.com/@musetechbd" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
+                                <span class="direct-follow"><span class="g-ytsubscribe" data-channelid="UCOLlmrx8suUl5xwJZj3GXMA" data-layout="default" data-count="default"></span></span><a href="https://www.youtube.com/@musetechbd" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -361,10 +364,10 @@
                                     <p class="text-xs text-cyan-300">Facebook পেজ • টেক</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-900 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-sky-700 via-cyan-700 to-blue-900 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">f</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Muse Tech</span>
-                                <a href="https://www.facebook.com/musetechbd" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
+                                <span class="direct-follow"><span class="fb-like" data-href="https://www.facebook.com/musetechbd" data-width="" data-layout="button_count" data-action="like" data-size="large" data-share="false"></span></span><a href="https://www.facebook.com/musetechbd" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -378,7 +381,7 @@
                                     <p class="text-xs text-cyan-300">musetechbd.pages.dev</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-indigo-700 via-cyan-600 to-teal-600 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-indigo-700 via-cyan-600 to-teal-600 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">M</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Muse Tech Web</span>
                                 <a href="https://musetechbd.pages.dev" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-white text-xs font-semibold shrink-0 transition shadow">ভিজিট করুন</a>
@@ -395,10 +398,10 @@
                                     <p class="text-xs text-cyan-300">YouTube • কার্টুন</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-pink-600 via-rose-600 to-purple-700 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-pink-600 via-rose-600 to-purple-700 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">▶</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">সাবিহা'র ডায়েরি</span>
-                                <a href="https://www.youtube.com/@sabihardiary" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
+                                <span class="direct-follow"><span class="g-ytsubscribe" data-channelid="UCzT5vf7S7wqCMjoIXwtmEKA" data-layout="default" data-count="default"></span></span><a href="https://www.youtube.com/@sabihardiary" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#ff0000] hover:bg-red-500 text-white text-xs font-semibold shrink-0 transition shadow">সাবস্ক্রাইব</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -412,10 +415,10 @@
                                     <p class="text-xs text-cyan-300">Facebook পেজ • কার্টুন</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-rose-700 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-rose-700 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">f</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">সাবিহা'র ডায়েরি</span>
-                                <a href="https://www.facebook.com/profile.php?id=61597667730771" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
+                                <span class="direct-follow"><span class="fb-like" data-href="https://www.facebook.com/profile.php?id=61597667730771" data-width="" data-layout="button_count" data-action="like" data-size="large" data-share="false"></span></span><a href="https://www.facebook.com/profile.php?id=61597667730771" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1877f2] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
@@ -429,7 +432,7 @@
                                     <p class="text-xs text-cyan-300">Instagram • @sagorh551</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-700 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-700 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">◎</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Shadat Hossen</span>
                                 <a href="https://www.instagram.com/sagorh551" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
@@ -446,7 +449,7 @@
                                     <p class="text-xs text-cyan-300">TikTok • @sagorh504</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-slate-900 via-cyan-900 to-rose-900 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-slate-900 via-cyan-900 to-rose-900 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">♪</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Shadat Hossen</span>
                                 <a href="https://www.tiktok.com/@sagorh504" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
@@ -463,7 +466,7 @@
                                     <p class="text-xs text-cyan-300">Threads • @sagorh551</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-slate-800 via-zinc-900 to-slate-800 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-slate-800 via-zinc-900 to-slate-800 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">@</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Shadat Hossen</span>
                                 <a href="https://www.threads.com/@sagorh551" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-white text-slate-950 hover:bg-slate-200 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
@@ -480,10 +483,10 @@
                                     <p class="text-xs text-cyan-300">Pinterest • sagorh551</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-red-700 via-rose-700 to-red-950 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-red-700 via-rose-700 to-red-950 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">P</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Shadat Hossen</span>
-                                <a href="https://www.pinterest.com/sagorh551" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#e60023] hover:bg-red-600 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
+                                <span class="direct-follow"><a data-pin-do="buttonFollow" href="https://www.pinterest.com/sagorh551/">sagorh551</a></span><a href="https://www.pinterest.com/sagorh551" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#e60023] hover:bg-red-600 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
                             </div>
                         </div>
                         <div class="glass-card rounded-2xl overflow-hidden flex flex-col md:col-span-2">
@@ -497,7 +500,7 @@
                                     <p class="text-xs text-cyan-300">Behance • ডিজাইন পোর্টফলিও</p>
                                 </div>
                             </div>
-                            <div class="relative mt-auto h-14 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-950 flex items-center justify-between px-4 overflow-hidden">
+                            <div class="relative mt-auto min-h-[56px] py-2 bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-950 flex items-center justify-between px-4 overflow-hidden">
                                 <span class="absolute -right-2 top-1/2 -translate-y-1/2 text-6xl font-bold text-white/15 select-none">Bē</span>
                                 <span class="relative text-white font-semibold text-sm" style="text-shadow:0 1px 6px rgba(0,0,0,.5)">Shadat Hossen</span>
                                 <a href="https://www.behance.net/nkhphotography" target="_blank" rel="noopener noreferrer" class="relative px-4 py-2 rounded-lg bg-[#1769ff] hover:bg-blue-500 text-white text-xs font-semibold shrink-0 transition shadow">ফলো করুন</a>
@@ -1009,5 +1012,11 @@
             chip.addEventListener('click', function(){ askAssistant(chip.textContent.trim()); });
         });
     </script>
+
+    <!-- সরাসরি ফলো/সাবস্ক্রাইব উইজেট: YouTube, Facebook, Pinterest -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v21.0"></script>
+    <script src="https://apis.google.com/js/platform.js"></script>
+    <script async defer src="https://assets.pinterest.com/js/pinit.js"></script>
 </body>
 </html>
