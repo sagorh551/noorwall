@@ -609,9 +609,16 @@
                 <div class="flex items-start gap-2.5">
                     <div class="w-7 h-7 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-xs shrink-0">🤖</div>
                     <div class="bg-slate-800/80 border border-white/10 text-slate-100 rounded-2xl rounded-tl-sm px-3.5 py-2.5 leading-relaxed max-w-[85%]">
-                        হ্যালো! আমি শাহাদাত হোসেনের AI অ্যাসিস্ট্যান্ট। আপনি তার প্রোফাইল, ইউটিউব চ্যানেল বা প্রজেক্ট সম্পর্কে যেকোনো প্রশ্ন করতে পারেন!
+                        আসসালামু আলাইকুম! আমি শাহাদাত হোসেনের অ্যাসিস্ট্যান্ট। তার সব চ্যানেল, সোশ্যাল মিডিয়া আইডি, ডিজাইন কাজ আর যোগাযোগের ব্যাপারে যা জানতে চান, জিজ্ঞেস করুন। নিচের বাটন চাপলেও হবে।
                     </div>
                 </div>
+            </div>
+            <div id="aiChips" class="px-3 pt-3 bg-slate-900/60 flex flex-wrap gap-1.5">
+                <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px]">সব লিংক দাও</button>
+                <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px]">চ্যানেলগুলো কী কী?</button>
+                <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px]">ডিজাইন অর্ডার করবো</button>
+                <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px]">শাহাদাত সম্পর্কে বলো</button>
+                <button type="button" class="ai-chip px-2.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-200 text-[11px]">যোগাযোগ করবো কীভাবে?</button>
             </div>
             <!-- চ্যাট ইনপুট ফর্ম -->
             <form id="aiForm" class="p-3 border-t border-white/10 bg-slate-900/60 flex items-center gap-2">
@@ -918,40 +925,88 @@
             return wrapper;
         }
 
-        // লোকাল উত্তর — কোনো API key লাগে না, এই পেজের তথ্য থেকেই জবাব দেয়
+        // শাহাদাত হোসেনের অ্যাসিস্ট্যান্ট — প্রশিক্ষিত জ্ঞানভান্ডার (সব আইডি, চ্যানেল, কাজ)
+        const ALL_LINKS =
+            'শাহাদাত হোসেনের সব আইডি ও লিংক:\n\n' +
+            '👤 নিজের প্রোফাইল\n' +
+            'Facebook: https://www.facebook.com/sagorh504\n' +
+            'Instagram: https://www.instagram.com/sagorh551\n' +
+            'Threads: https://www.threads.com/@sagorh551\n' +
+            'Pinterest: https://www.pinterest.com/sagorh551\n' +
+            'TikTok: https://www.tiktok.com/@sagorh504\n' +
+            'Behance: https://www.behance.net/nkhphotography\n\n' +
+            '🕌 Noor-e-Hidayah Bangla (ইসলামিক)\n' +
+            'YouTube: https://www.youtube.com/@noorehidayahbangla\n' +
+            'Facebook Page: https://www.facebook.com/profile.php?id=61597310101001\n\n' +
+            '💻 Muse Tech (টেক)\n' +
+            'YouTube: https://www.youtube.com/@musetechbd\n' +
+            'Facebook Page: https://www.facebook.com/musetechbd\n' +
+            'ওয়েবসাইট: https://musetechbd.pages.dev\n\n' +
+            "🎬 সাবিহা'র ডায়েরি (কার্টুন)\n" +
+            'YouTube: https://www.youtube.com/@sabihardiary\n' +
+            'Facebook Page: https://www.facebook.com/profile.php?id=61597667730771';
         const linkAnswers = [
-            [/noor|নূর|ইসলাম|islam/i, 'Noor-e-Hidayah Bangla (ইসলামিক):\nYouTube: https://www.youtube.com/@noorehidayahbangla\nFacebook Page: https://www.facebook.com/profile.php?id=61597310101001'],
-            [/muse tech|মিউজ|টেক|tech/i, 'Muse Tech (টেক):\nYouTube: https://www.youtube.com/@musetechbd\nFacebook Page: https://www.facebook.com/musetechbd\nওয়েবসাইট: https://musetechbd.pages.dev'],
-            [/সাবিহা|sabiha|কার্টুন|cartoon/i, "সাবিহা'র ডায়েরি (কার্টুন):\nYouTube: https://www.youtube.com/@sabihardiary\nFacebook Page: https://www.facebook.com/profile.php?id=61597667730771"],
-            [/instagram|ইনস্টা/i, 'Instagram: https://www.instagram.com/sagorh551'],
-            [/threads|থ্রেড/i, 'Threads: https://www.threads.com/@sagorh551'],
-            [/pinterest|পিন্টারেস্ট/i, 'Pinterest: https://www.pinterest.com/sagorh551'],
-            [/tiktok|টিকটক/i, 'TikTok: https://www.tiktok.com/@sagorh504'],
-            [/behance|বিহান্স|পোর্টফলিও|portfolio/i, 'Behance পোর্টফলিও: https://www.behance.net/nkhphotography'],
-            [/facebook|ফেসবুক/i, 'Facebook প্রোফাইল: https://www.facebook.com/sagorh504\nNoor-e-Hidayah Page: https://www.facebook.com/profile.php?id=61597310101001\nMuse Tech Page: https://www.facebook.com/musetechbd'],
-            [/youtube|ইউটিউব|চ্যানেল/i, 'আমার ৩টা YouTube চ্যানেল:\nNoor-e-Hidayah Bangla: https://www.youtube.com/@noorehidayahbangla\nMuse Tech: https://www.youtube.com/@musetechbd\nসাবিহা\'র ডায়েরি: https://www.youtube.com/@sabihardiary'],
-            [/যোগাযোগ|whatsapp|হোয়াটস|মেসেজ|contact/i, 'যোগাযোগের সবচেয়ে সহজ উপায় এই পেজের নিচের ফর্ম — WhatsApp-এ সরাসরি মেসেজ যাবে। অথবা Facebook প্রোফাইলে মেসেজ করুন: https://www.facebook.com/sagorh504'],
-            [/ডিজাইন|অর্ডার|দাম|price|order|থাম্বনেইল|thumbnail|ভিডিও এডিট/i, 'ডিজাইন ও ভিডিও এডিটিংয়ের কাজ নেওয়া হয় — থাম্বনেইল, সোশ্যাল মিডিয়া পোস্ট, লোগো, শর্ট ভিডিও। Behance-এ নমুনা দেখুন: https://www.behance.net/nkhphotography — অর্ডারের জন্য নিচের ফর্মে WhatsApp-এ মেসেজ পাঠান।'],
-            [/কে|নাম|পরিচয়|who|name/i, 'শাহাদাত হোসেন (Shadat Hossen) — গ্রাফিক ডিজাইনার ও ভিডিও এডিটর। Noor-e-Hidayah Bangla, Muse Tech আর সাবিহা\'র ডায়েরি চ্যানেল চালান।'],
-            [/ওয়েবসাইট|website|সাইট/i, 'ওয়েবসাইট: https://musetechbd.pages.dev — ফ্রি ওয়ালপেপার, টেক টিপস আর ডিজাইন সার্ভিস পাবেন।'],
-            [/সালাম|হ্যালো|hello|hi/i, 'ওয়ালাইকুমুস সালাম! শাহাদাত হোসেনের চ্যানেল, সোশ্যাল মিডিয়া বা ডিজাইন কাজ সম্পর্কে জানতে চাইলে জিজ্ঞেস করুন।']
+            [/সব.*(লিংক|আইডি|id|link)|all link|সবগুলো|সব গুলা/i, ALL_LINKS],
+            [/noor|নূর|ইসলাম|islam|কুরআন|হাদিস|আয়াত|তেলাওয়াত/i,
+             'Noor-e-Hidayah Bangla শাহাদাতের ইসলামিক চ্যানেল। প্রতিদিন সকালের দোয়া, দুপুরের আয়াত, সন্ধ্যার হাদিস আর রাতের শান্তি — এই ৪ সিরিজের ভিডিও যায়, সাথে সকালে একটা লম্বা ভিডিও।\nYouTube: https://www.youtube.com/@noorehidayahbangla\nFacebook Page: https://www.facebook.com/profile.php?id=61597310101001\nInstagram/Threads-এও প্রতিদিন আয়াত-হাদিসের পোস্ট যায়।'],
+            [/muse tech|মিউজ টেক|টেক চ্যানেল|মোবাইল.*সমস্যা|ফোন.*সমস্যা|tech/i,
+             'Muse Tech শাহাদাতের টেক চ্যানেল ও ওয়েবসাইট। মোবাইলের সাধারণ সমস্যার সহজ সমাধান আর AI নিয়ে বাংলা ভিডিও যায়। আপনার ফোনের সমস্যা থাকলে ভিডিওর কমেন্টে লিখুন — পরের ভিডিওতে সমাধান আসবে।\nYouTube: https://www.youtube.com/@musetechbd\nFacebook Page: https://www.facebook.com/musetechbd\nওয়েবসাইট: https://musetechbd.pages.dev'],
+            [/সাবিহা|sabiha|কার্টুন|cartoon|গল্প/i,
+             "সাবিহা'র ডায়েরি শাহাদাতের কার্টুন-গল্পের চ্যানেল — ছোট থেকে বড় সবার জন্য মজার, রহস্যের আর শিক্ষণীয় গল্প।\nYouTube: https://www.youtube.com/@sabihardiary\nFacebook Page: https://www.facebook.com/profile.php?id=61597667730771"],
+            [/instagram|ইনস্টা/i, 'Instagram আইডি @sagorh551 — প্রতিদিন কুরআন-হাদিসের পোস্ট ও ভিডিও যায়।\nhttps://www.instagram.com/sagorh551'],
+            [/threads|থ্রেড/i, 'Threads আইডি @sagorh551 — প্রতিদিন ইসলামিক পোস্ট যায়।\nhttps://www.threads.com/@sagorh551'],
+            [/pinterest|পিন্টারেস্ট|ওয়ালপেপার.*পিন/i, 'Pinterest আইডি sagorh551 — ইসলামিক ওয়ালপেপার আর আয়াত-হাদিসের কার্ড পিন করা হয়।\nhttps://www.pinterest.com/sagorh551'],
+            [/tiktok|টিকটক/i, 'TikTok আইডি @sagorh504\nhttps://www.tiktok.com/@sagorh504'],
+            [/behance|বিহান্স|পোর্টফলিও|portfolio|নমুনা|sample/i,
+             'Behance-এ শাহাদাতের ডিজাইনের নমুনা আর সার্ভিস আছে — থাম্বনেইল, সোশ্যাল মিডিয়া পোস্ট, লোগো, শর্ট ভিডিও এডিটিং।\nhttps://www.behance.net/nkhphotography'],
+            [/facebook|ফেসবুক|পেজ/i,
+             'Facebook-এ শাহাদাতের প্রোফাইল আর ৩টা পেজ আছে:\nপ্রোফাইল: https://www.facebook.com/sagorh504\nNoor-e-Hidayah Bangla: https://www.facebook.com/profile.php?id=61597310101001\nMuse Tech: https://www.facebook.com/musetechbd\nসাবিহা\'র ডায়েরি: https://www.facebook.com/profile.php?id=61597667730771'],
+            [/youtube|ইউটিউব|চ্যানেল|channel/i,
+             'শাহাদাতের ৩টা YouTube চ্যানেল:\n🕌 Noor-e-Hidayah Bangla (ইসলামিক): https://www.youtube.com/@noorehidayahbangla\n💻 Muse Tech (টেক): https://www.youtube.com/@musetechbd\n🎬 সাবিহা\'র ডায়েরি (কার্টুন): https://www.youtube.com/@sabihardiary'],
+            [/দাম|price|কত টাকা|খরচ|rate/i,
+             'ডিজাইনের দাম কাজ অনুযায়ী ঠিক হয়। থাম্বনেইল প্যাক (৪টা) ৫০০ টাকা, একটা থাম্বনেইল ৩০০ টাকা। অন্য কাজের দাম জানতে নিচের ফর্মে WhatsApp-এ মেসেজ পাঠান, শাহাদাত নিজে জানিয়ে দেবেন।'],
+            [/ডিজাইন|অর্ডার|order|থাম্বনেইল|thumbnail|লোগো|ব্যানার|পোস্টার|ভিডিও এডিট|কাজ কর/i,
+             'শাহাদাত ডিজাইন ও ভিডিওর কাজ নেন: YouTube থাম্বনেইল, সোশ্যাল মিডিয়া পোস্ট ও ব্যানার, লোগো, শর্ট ভিডিও এডিটিং।\nনমুনা: https://www.behance.net/nkhphotography\nঅর্ডার করতে এই পেজের নিচের ফর্মে লিখে পাঠান — সরাসরি WhatsApp-এ মেসেজ যাবে। কী লাগবে সেটা লিখলেই হবে।'],
+            [/যোগাযোগ|whatsapp|হোয়াটস|মেসেজ|contact|নম্বর|ফোন নম্বর/i,
+             'যোগাযোগের সবচেয়ে সহজ উপায় এই পেজের নিচের ফর্ম — নাম আর মেসেজ লিখে পাঠালে সরাসরি শাহাদাতের WhatsApp-এ যাবে। Facebook প্রোফাইলেও মেসেজ করতে পারেন: https://www.facebook.com/sagorh504'],
+            [/কোথায়|থাকে|বাড়ি|ঠিকানা|location|নোয়াখালী/i,
+             'শাহাদাত নোয়াখালীতে থাকেন। ডিজাইন ও ভিডিওর কাজ অনলাইনেই নেন, তাই যেকোনো জায়গা থেকে অর্ডার করা যায়।'],
+            [/পেশা|কী করেন|কি করেন|কাজ কী|job|profession/i,
+             'শাহাদাত একজন গ্রাফিক ডিজাইনার ও ভিডিও এডিটর, পাশাপাশি কন্টেন্ট ক্রিয়েটর। নিজের দোকানও আছে। ডিজাইন, ভিডিও আর তিনটা চ্যানেল নিয়েই তার প্রতিদিনের কাজ।'],
+            [/ওয়েবসাইট|website|সাইট|musetechbd/i,
+             'ওয়েবসাইট: https://musetechbd.pages.dev — ফ্রি ইসলামিক ওয়ালপেপার, টেক টিপস, ডিজাইন সার্ভিস আর শাহাদাতের প্রোফাইল পাবেন।'],
+            [/ওয়ালপেপার|wallpaper|ডাউনলোড/i,
+             'ফ্রি ইসলামিক ওয়ালপেপার ওয়েবসাইটে পাবেন: https://musetechbd.pages.dev — পছন্দেরটা বেছে ডাউনলোড করুন। Pinterest-এও অনেক ওয়ালপেপার আছে: https://www.pinterest.com/sagorh551'],
+            [/muse|মিউজ ai|ইনভাইট|invite/i,
+             'Muse হলো Meta-র AI অ্যাসিস্ট্যান্ট, শাহাদাত এটা দিয়ে কাজ করেন। Muse Tech চ্যানেলে এ নিয়ে বাংলা ভিডিও আছে: https://www.youtube.com/@musetechbd — সাবধান, ভুয়া Muse অ্যাপ থেকে দূরে থাকুন।'],
+            [/(^|\s)কে(\s|\?|$)|নাম কী|পরিচয়|সম্পর্কে|who is|about/i,
+             'শাহাদাত হোসেন (Shadat Hossen) — নোয়াখালীর গ্রাফিক ডিজাইনার ও ভিডিও এডিটর। তিনটা চ্যানেল চালান: Noor-e-Hidayah Bangla (ইসলামিক), Muse Tech (টেক) আর সাবিহা\'র ডায়েরি (কার্টুন)। এই পেজের "আমার সম্পর্কে" অংশে তার পুরো গল্প লেখা আছে। সব লিংক চাইলে লিখুন: সব লিংক দাও'],
+            [/ধন্যবাদ|thank|জাযাকাল্লাহ/i, 'আপনাকেও ধন্যবাদ! শাহাদাতের চ্যানেলগুলোতে ফলো/সাবস্ক্রাইব করে রাখলে খুশি হবেন। দোয়া করবেন তার জন্য। 🤲'],
+            [/সালাম|হ্যালো|hello|hi|আসসালামু/i,
+             'ওয়ালাইকুমুস সালাম! আমি শাহাদাত হোসেনের অ্যাসিস্ট্যান্ট। তার সব আইডি ও লিংক, চ্যানেল, ডিজাইন কাজ বা যোগাযোগের ব্যাপারে জিজ্ঞেস করুন।']
         ];
         function localAnswer(q){
             for (const [re, ans] of linkAnswers) if (re.test(q)) return ans;
-            return 'দুঃখিত, এই তথ্যটা আমার কাছে নেই। চ্যানেল বা সোশ্যাল মিডিয়ার নাম লিখে জিজ্ঞেস করুন, অথবা নিচের ফর্মে WhatsApp-এ সরাসরি শাহাদাতকে মেসেজ পাঠান।';
+            return 'দুঃখিত, এই তথ্যটা আমার কাছে নেই। আমি শাহাদাতের সব আইডি ও লিংক, তিনটা চ্যানেল, ডিজাইন কাজ আর যোগাযোগের ব্যাপারে বলতে পারি। যেমন লিখুন: "সব লিংক দাও" বা "ডিজাইন অর্ডার করবো"। সরাসরি কথা বলতে নিচের ফর্মে WhatsApp-এ মেসেজ পাঠান।';
+        }
+        function askAssistant(userText){
+            appendChatMessage(userText, true);
+            const loadingEl = appendChatMessage('', false, true);
+            setTimeout(function(){
+                loadingEl.remove();
+                appendChatMessage(localAnswer(userText), false);
+            }, 450);
         }
         aiForm.addEventListener('submit', function(e) {
             e.preventDefault();
             const userText = aiInput.value.trim();
             if (!userText) return;
-            appendChatMessage(userText, true);
             aiInput.value = '';
-            const loadingEl = appendChatMessage('', false, true);
-            setTimeout(function(){
-                loadingEl.remove();
-                appendChatMessage(localAnswer(userText), false);
-                aiInput.focus();
-            }, 450);
+            askAssistant(userText);
+            aiInput.focus();
+        });
+        document.querySelectorAll('.ai-chip').forEach(function(chip){
+            chip.addEventListener('click', function(){ askAssistant(chip.textContent.trim()); });
         });
     </script>
 </body>
